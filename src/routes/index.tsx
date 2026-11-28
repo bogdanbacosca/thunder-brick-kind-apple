@@ -175,48 +175,70 @@ function Home() {
         </ul>
       </section>
 
-      <section className="px-5 pb-6">
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <Rise key={step.n} className={`${inkTones[index]} rounded-3xl p-5`} delay={index * 0.05}>
-              <p className="font-display text-3xl">{step.n}</p>
-              <TextReveal tag="h3" className="mt-3 font-display text-2xl" delay={index * 0.04}>
-                {step.title}
-              </TextReveal>
-              <p className="mt-2 text-sm">{step.body}</p>
-            </Rise>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-magenta text-surface">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 lg:grid-cols-2">
-          <Rise>
-            <img
-              src="/media/colaborare.jpg"
-              alt="Batem palma pentru colaborare"
-              className="aspect-[4/3] w-full rounded-3xl object-cover"
-            />
-          </Rise>
-          <div>
-            <p className="text-xs tracking-widest text-yellow uppercase">În magazin</p>
-            <TextReveal tag="h2" className="mt-3 font-display text-4xl sm:text-5xl">
-              Hai să colaborăm.
-            </TextReveal>
-            <p className="mt-4 text-surface/90">
-              {shop.street}, {shop.city}. {shop.landmark}. Luni–vineri până la 18:00, sâmbăta până
-              la 13:00.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+      <section className="px-5 pt-2 pb-20" aria-label="De la comandă până la ridicare">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface">
+          <div className="grid lg:grid-cols-12">
+            <div className="flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10 lg:col-span-7">
+              <div>
+                <p className="text-xs tracking-widest text-magenta uppercase">În patru pași</p>
+                <TextReveal tag="h2" className="mt-3 max-w-lg font-display text-4xl leading-none text-ink sm:text-5xl">
+                  De la ce spui, până la ce ridici.
+                </TextReveal>
+              </div>
+              <ol className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                {steps.map((step, index) => (
+                  <li key={step.n}>
+                    <div className="flex items-center gap-3">
+                      <span className={`${stepMarks[index]} size-2.5 rounded-full`} aria-hidden="true" />
+                      <span className="font-display text-sm tracking-widest text-muted">{step.n}</span>
+                    </div>
+                    <h3 className="mt-2 font-display text-2xl leading-tight text-ink">{step.title}</h3>
+                    <p className="mt-2 text-sm text-ink-soft">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <figure className="relative min-h-80 lg:col-span-5">
+              <img
+                src="/media/colaborare.jpg"
+                alt="Batem palma pentru colaborare"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <figcaption className="absolute top-4 left-4 max-w-56 rounded-2xl bg-yellow px-4 py-3 text-ink">
+                <p className="text-xs tracking-widest uppercase">În magazin</p>
+                <p className="mt-1 font-display text-2xl leading-tight">Hai să colaborăm.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div className="grid gap-6 border-t border-line bg-paper px-6 py-6 sm:px-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-5">
+              <p className="text-xs tracking-widest text-muted uppercase">Atelierul</p>
+              <p className="mt-2 font-display text-2xl text-ink">{shop.street}</p>
+              <p className="mt-1 max-w-sm text-sm text-ink-soft">
+                {shop.city}. {shop.landmark}.
+              </p>
+              <a href={shop.maps} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-magenta">
+                Deschide harta
+              </a>
+            </div>
+            <ul className="grid content-start gap-1 text-sm text-ink-soft lg:col-span-3">
+              {shop.hours.map((row) => (
+                <li key={row.days} className="flex justify-between gap-4">
+                  <span>{row.days}</span>
+                  <span>{row.time}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
               <a
                 href={`tel:${shop.phoneTel}`}
-                className="tap rounded-full bg-yellow px-6 py-3 text-sm font-medium text-ink"
+                className="tap inline-flex min-h-11 items-center rounded-full bg-yellow px-6 py-3 text-sm font-medium text-ink"
               >
                 {shop.phoneDisplay}
               </a>
               <Link
                 to="/contact"
-                className="tap rounded-full bg-ink px-6 py-3 text-sm text-surface"
+                className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
               >
                 Scrie-ne
               </Link>
@@ -227,6 +249,8 @@ function Home() {
     </main>
   );
 }
+
+const stepMarks = ["bg-cyan", "bg-magenta", "bg-yellow", "bg-ink"] as const;
 
 const ticker = ["Cyan", "Magenta", "Galben", "Negru"] as const;
 
