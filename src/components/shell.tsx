@@ -50,7 +50,7 @@ export function Header() {
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-b border-line px-5 py-3">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Color Print Roman">
-          <Mark className="h-8 w-auto max-w-[160px] object-contain object-left" />
+          <Mark className="h-10 w-auto max-w-[200px] object-contain object-left" />
         </Link>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
           {links.map((link) =>
