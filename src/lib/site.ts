@@ -273,3 +273,22 @@ export function toneClass(slug: string) {
 export function serviceBySlug(slug: string) {
   return services.find((item) => item.slug === slug);
 }
+
+export const departments = [
+  {
+    title: "Design",
+    points: ["Logo și identitate vizuală", "Layout pentru afișe, flyere și mape", "Pregătire și corectare de fișiere"],
+  },
+  {
+    title: "Grafică",
+    points: ["Prelucrare de imagine", "Calibrare de culori", "Adaptare pentru suporturi diferite (hârtie, mesh, canvas)"],
+  },
+  {
+    title: "Tipografie",
+    points: ["Tipar digital pentru serii mici", "Tipar offset pentru tiraje mari", "Plot CAD până la A0+"],
+  },
+  {
+    title: "Editură",
+    points: ["Broșuri, reviste și cataloage", "Legătorie și finisaje", "Verificare finală înainte de predare"],
+  },
+] as const;
