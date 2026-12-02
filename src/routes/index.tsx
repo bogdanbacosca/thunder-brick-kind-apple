@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { InkField } from "@/components/ink-field";
-import { Rise } from "@/components/rise";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ServiceReel } from "@/components/service-reel";
 import { TextReveal } from "@/components/text-reveal";
-import { departments, inkTones, services, shop, steps, toneClass } from "@/lib/site";
+import { shop, steps } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -23,7 +21,7 @@ function Home() {
   return (
     <main>
       <motion.section className="text-ink" style={{ background: reduce ? "#ffd000" : heroBg }}>
-        <div className="mx-auto grid max-w-6xl items-end gap-10 px-5 py-12 lg:grid-cols-12 lg:py-16">
+        <div className="mx-auto grid max-w-6xl items-end gap-8 px-5 pt-10 pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
           <div className="lg:col-span-6">
             <motion.p
               initial={reduce ? false : { y: "110%", filter: "blur(4px)" }}
@@ -106,76 +104,9 @@ function Home() {
         </div>
       </motion.section>
 
-      <InkTicker progress={scrollYProgress} reduce={!!reduce} />
+      <ServiceReel />
 
-      <section>
-        <div className="mx-auto grid max-w-6xl sm:grid-cols-4">
-          {departments.map((dept, index) => (
-            <Rise key={dept.title} className={`${inkTones[index]} h-full px-5 py-6`} delay={index * 0.06}>
-              <p className="font-display text-2xl">{dept.title}</p>
-              <ul className="mt-3 grid gap-1 text-sm">
-                {dept.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </Rise>
-          ))}
-        </div>
-      </section>
-
-      <InkField />
-
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
-            <TextReveal tag="h2" className="mt-2 font-display text-4xl text-ink sm:text-5xl">
-              Ce iese din atelier
-            </TextReveal>
-          </div>
-          <Link to="/servicii" className="text-sm font-medium text-magenta">
-            Tot catalogul
-          </Link>
-        </div>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((item, index) => (
-            <li key={item.slug}>
-              <Rise delay={index * 0.04}>
-                <Link
-                  to="/servicii/$slug"
-                  params={{ slug: item.slug }}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface"
-                >
-                  <div className={`${toneClass(item.slug)} aspect-[16/10] overflow-hidden`}>
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex-1">
-                      <p
-                        className={`${toneClass(item.slug)} inline-block rounded-full px-3 py-1 text-xs tracking-widest uppercase`}
-                      >
-                        {item.kicker}
-                      </p>
-                      <h3 className="mt-3 font-display text-2xl text-ink">{item.title}</h3>
-                      <p className="mt-2 text-sm text-ink-soft">{item.summary}</p>
-                    </div>
-                    <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-magenta">
-                      Detalii
-                      <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </Link>
-              </Rise>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="px-5 pt-2 pb-20" aria-label="De la comandă până la ridicare">
+      <section className="px-5 pt-16 pb-24 lg:pt-24" aria-label="De la comandă până la ridicare">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface">
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10 lg:col-span-7">
@@ -251,25 +182,3 @@ function Home() {
 }
 
 const stepMarks = ["bg-cyan", "bg-magenta", "bg-yellow", "bg-ink"] as const;
-
-const ticker = ["Cyan", "Magenta", "Galben", "Negru"] as const;
-
-function InkTicker({ progress, reduce }: { progress: MotionValue<number>; reduce: boolean }) {
-  const x = useTransform(progress, [0, 1], ["0%", "-42%"]);
-  const chips = Array.from({ length: 8 }, () => ticker).flat();
-
-  return (
-    <div className="overflow-hidden border-y border-line/80 bg-surface/75 py-3 backdrop-blur-sm">
-      <motion.div style={{ x: reduce ? 0 : x }} className="flex w-max gap-3 px-5">
-        {chips.map((name, index) => (
-          <span
-            key={`${name}-${index}`}
-            className={`${inkTones[index % inkTones.length]} rounded-full px-4 py-1 text-sm whitespace-nowrap`}
-          >
-            {name}
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
