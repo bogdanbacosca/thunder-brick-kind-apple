@@ -1,7 +1,7 @@
 export function Mark({ className }: { className?: string }) {
   return (
     <img
-      src="/logo.png"
+      src="/public/logo.png"
       alt=""
       className={className}
       width={160}
