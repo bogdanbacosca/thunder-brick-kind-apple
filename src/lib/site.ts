@@ -292,3 +292,140 @@ export const departments = [
     points: ["Broșuri, reviste și cataloage", "Legătorie și finisaje", "Verificare finală înainte de predare"],
   },
 ] as const;
+
+export type GalleryItem = {
+  src: string;
+  alt: string;
+  type: "image" | "video";
+  poster?: string;
+  caption?: string;
+};
+
+export const serviceGalleries: Record<string, GalleryItem[]> = {
+  "tipar-digital": [
+    {
+      src: "/media/servicii/tipar-digital/tipar-digital-1.svg",
+      alt: "Mașina de tipar digital în atelier",
+      type: "image",
+      caption: "Tipar digital — mașina Konica Minolta AccurioPress",
+    },
+    {
+      src: "/media/servicii/tipar-digital/tipar-digital-2.svg",
+      alt: "Flyere și cărți de vizită",
+      type: "image",
+      caption: "Produse tipărite, serii mici",
+    },
+    {
+      src: "/media/servicii/tipar-digital/tipar-digital-video.mp4",
+      alt: "Tipar digital în acțiune",
+      type: "video",
+      poster: "/media/servicii/tipar-digital/tipar-digital-video.svg",
+      caption: "Video placeholder — pune aici fișierul tău .mp4",
+    },
+  ],
+  "print-mari-dimensiuni": [
+    {
+      src: "/media/servicii/print-mari-dimensiuni/print-mari-dimensiuni-1.svg",
+      alt: "Banner frontlit pe fațadă",
+      type: "image",
+      caption: "Print de mari dimensiuni — banner frontlit",
+    },
+    {
+      src: "/media/servicii/print-mari-dimensiuni/print-mari-dimensiuni-2.svg",
+      alt: "Mesh și autocolante",
+      type: "image",
+      caption: "Mesh perforat și sticker-uri",
+    },
+    {
+      src: "/media/servicii/print-mari-dimensiuni/print-mari-dimensiuni-video.mp4",
+      alt: "Instalare banner",
+      type: "video",
+      poster: "/media/servicii/print-mari-dimensiuni/print-mari-dimensiuni-video.svg",
+      caption: "Video placeholder — pune aici fișierul tău .mp4",
+    },
+  ],
+  "produse-promotionale": [
+    {
+      src: "/media/servicii/produse-promotionale/produse-promotionale-1.svg",
+      alt: "Pixuri personalizate",
+      type: "image",
+      caption: "Produse promoționale — pix cu gravură",
+    },
+    {
+      src: "/media/servicii/produse-promotionale/produse-promotionale-2.svg",
+      alt: "Tricouri și textile",
+      type: "image",
+      caption: "Tricou, vesta, geacă personalizate",
+    },
+    {
+      src: "/media/servicii/produse-promotionale/produse-promotionale-video.mp4",
+      alt: "Print pe textil",
+      type: "video",
+      poster: "/media/servicii/produse-promotionale/produse-promotionale-video.svg",
+      caption: "Video placeholder — pune aici fișierul tău .mp4",
+    },
+  ],
+  "cadouri-personalizate": [
+    {
+      src: "/media/servicii/cadouri-personalizate/cadouri-personalizate-1.svg",
+      alt: "Cană personalizată",
+      type: "image",
+      caption: "Cadouri personalizate — căni",
+    },
+    {
+      src: "/media/servicii/cadouri-personalizate/cadouri-personalizate-2.svg",
+      alt: "Puzzle personalizat",
+      type: "image",
+      caption: "Puzzle, magneți și insigne",
+    },
+    {
+      src: "/media/servicii/cadouri-personalizate/cadouri-personalizate-video.mp4",
+      alt: "Gravură laser pe cadou",
+      type: "video",
+      poster: "/media/servicii/cadouri-personalizate/cadouri-personalizate-video.svg",
+      caption: "Video placeholder — pune aici fișierul tău .mp4",
+    },
+  ],
+  "sisteme-de-afisare": [
+    {
+      src: "/media/servicii/sisteme-de-afisare/sisteme-de-afisare-1.svg",
+      alt: "Roll-up",
+      type: "image",
+      caption: "Sisteme de afișare — roll-up",
+    },
+    {
+      src: "/media/servicii/sisteme-de-afisare/sisteme-de-afisare-2.svg",
+      alt: "Litere volumetrice",
+      type: "image",
+      caption: "Litere 3D și lightbox",
+    },
+    {
+      src: "/media/servicii/sisteme-de-afisare/sisteme-de-afisare-video.mp4",
+      alt: "Montaj stand",
+      type: "video",
+      poster: "/media/servicii/sisteme-de-afisare/sisteme-de-afisare-video.svg",
+      caption: "Video placeholder — pune aici fișierul tău .mp4",
+    },
+  ],
+  "gravura-laser": [
+    {
+      src: "/media/servicii/gravura-laser/gravura-laser-1.svg",
+      alt: "Gravură pe lemn",
+      type: "image",
+      caption: "Gravură laser — lemn",
+    },
+    {
+      src: "/media/servicii/gravura-laser/gravura-laser-2.svg",
+      alt: "Gravură pe piele",
+      type: "image",
+      caption: "Gravură laser — piele și obiecte promo",
+    },
+    {
+      src: "/media/servicii/gravura-laser/gravura-laser-video.mp4",
+      alt: "Laser în acțiune",
+      type: "video",
+      poster: "/media/servicii/gravura-laser/gravura-laser-video.svg",
+      caption: "Video placeholder — pune aici fișierul tău .mp4",
+    },
+  ],
+};

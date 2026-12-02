@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { finishes, serviceBySlug, services } from "@/lib/site";
+import { finishes, serviceBySlug, services, serviceGalleries } from "@/lib/site";
 import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
+import { Gallery } from "@/components/gallery";
 
 export const Route = createFileRoute("/servicii/$slug")({
   beforeLoad: ({ params }) => {
@@ -80,6 +81,10 @@ function ServicePage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="border-y border-line bg-surface">
+        <Gallery items={serviceGalleries[slug] ?? []} />
       </section>
 
       {showFinishes ? (
