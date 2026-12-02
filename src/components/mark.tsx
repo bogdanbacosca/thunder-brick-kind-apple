@@ -4,8 +4,8 @@ export function Mark({ className }: { className?: string }) {
       src="/logo.png"
       alt=""
       className={className}
-      width={160}
-      height={60}
+      width={200}
+      height={100}
       decoding="async"
     />
   );
