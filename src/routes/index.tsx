@@ -25,7 +25,7 @@ function Home() {
   return (
     <main>
       <motion.section className="text-ink" style={{ background: reduce ? "#ffd000" : heroBg }}>
-        <div className="mx-auto grid max-w-6xl items-end gap-8 px-5 pt-10 pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
+        <div className="mx-auto grid max-w-6xl items-end gap-8 px-5 pt-10 pb-28 lg:grid-cols-12 lg:pt-14 lg:pb-40">
           <div className="lg:col-span-6">
             <motion.p
               initial={reduce ? false : { y: "110%", filter: "blur(4px)" }}
