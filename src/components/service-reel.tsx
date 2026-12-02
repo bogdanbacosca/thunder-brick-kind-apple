@@ -121,7 +121,7 @@ export function ServiceReel() {
 
   if (reduce) {
     return (
-      <section aria-label="Servicii" className="bg-paper pt-10 pb-16">
+      <section aria-label="Servicii" className="bg-paper pt-20 pb-16">
         {stage}
       </section>
     );
@@ -131,7 +131,7 @@ export function ServiceReel() {
     <section
       ref={sectionRef}
       aria-label="Servicii"
-      className="relative bg-paper"
+      className="relative bg-paper pt-16 lg:pt-24"
       style={{ height: `calc(100dvh + ${steps * 52}vh)` }}
     >
       <div className="sticky overflow-hidden" style={{ top: offset, height: `calc(100dvh - ${offset}px)` }}>
