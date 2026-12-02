@@ -16,7 +16,11 @@ function Home() {
   const { scrollYProgress } = useScroll();
   const heroBg = useTransform(scrollYProgress, [0, 0.14, 0.3], ["#ffd000", "#ffe7c2", "#d7f4f8"]);
   const photoScale = useTransform(scrollYProgress, [0, 0.22], [1.08, 1]);
-  const accent = useTransform(scrollYProgress, [0, 0.12, 0.24, 0.36], ["#e1066b", "#0a5c6e", "#141210", "#e1066b"]);
+  const accent = useTransform(
+    scrollYProgress,
+    [0, 0.12, 0.24, 0.36],
+    ["#e1066b", "#0a5c6e", "#141210", "#e1066b"],
+  );
 
   return (
     <main>
@@ -29,7 +33,7 @@ function Home() {
               transition={{ duration: 0.55, ease }}
               className="overflow-hidden text-xs tracking-widest uppercase"
             >
-              Tipografie · Roman, Neamț
+              Roman, Neamț
             </motion.p>
             <h1 className="mt-4 font-display text-5xl leading-[0.92] font-medium text-balance sm:text-7xl">
               {heroWords.map((word, index) => (
@@ -93,7 +97,7 @@ function Home() {
               />
             </div>
             <figcaption className="mt-3 flex items-center justify-between text-xs tracking-widest uppercase">
-              <span>Str. Roman Mușat · Roman</span>
+              <span>Str. Roman Mușat nr. 21 Roman, jud. Neamț</span>
               <span className="flex gap-2">
                 <i className="size-3 rounded-full bg-cyan" />
                 <i className="size-3 rounded-full bg-magenta" />
@@ -112,7 +116,10 @@ function Home() {
             <div className="flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10 lg:col-span-7">
               <div>
                 <p className="text-xs tracking-widest text-magenta uppercase">În patru pași</p>
-                <TextReveal tag="h2" className="mt-3 max-w-lg font-display text-4xl leading-none text-ink sm:text-5xl">
+                <TextReveal
+                  tag="h2"
+                  className="mt-3 max-w-lg font-display text-4xl leading-none text-ink sm:text-5xl"
+                >
                   De la ce spui, până la ce ridici.
                 </TextReveal>
               </div>
@@ -120,10 +127,17 @@ function Home() {
                 {steps.map((step, index) => (
                   <li key={step.n}>
                     <div className="flex items-center gap-3">
-                      <span className={`${stepMarks[index]} size-2.5 rounded-full`} aria-hidden="true" />
-                      <span className="font-display text-sm tracking-widest text-muted">{step.n}</span>
+                      <span
+                        className={`${stepMarks[index]} size-2.5 rounded-full`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-display text-sm tracking-widest text-muted">
+                        {step.n}
+                      </span>
                     </div>
-                    <h3 className="mt-2 font-display text-2xl leading-tight text-ink">{step.title}</h3>
+                    <h3 className="mt-2 font-display text-2xl leading-tight text-ink">
+                      {step.title}
+                    </h3>
                     <p className="mt-2 text-sm text-ink-soft">{step.body}</p>
                   </li>
                 ))}
@@ -148,7 +162,10 @@ function Home() {
               <p className="mt-1 max-w-sm text-sm text-ink-soft">
                 {shop.city}. {shop.landmark}.
               </p>
-              <a href={shop.maps} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-magenta">
+              <a
+                href={shop.maps}
+                className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-magenta"
+              >
                 Deschide harta
               </a>
             </div>
