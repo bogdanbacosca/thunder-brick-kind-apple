@@ -10,7 +10,7 @@ export const Route = createFileRoute("/servicii/")({
       {
         name: "description",
         content:
-          "Tipar digital și offset, print de mari dimensiuni, produse promoționale, cadouri, sisteme de afișare, gravură laser și cabină foto.",
+          "Tipar digital și offset, print de mari dimensiuni, produse promoționale, cadouri, sisteme de afișare și gravură laser.",
       },
     ],
   }),
@@ -41,7 +41,7 @@ function ServicesIndex() {
                 className="grid items-center gap-5 rounded-3xl bg-surface p-3 sm:grid-cols-[180px_1fr_auto] sm:p-4"
               >
               <div className={`${toneClass(item.slug)} rounded-2xl p-1`}>
-                <img src={item.image} alt="" className="aspect-[4/3] w-full rounded-xl object-cover" />
+                <img src={item.image} alt="" className="aspect-[2/1] w-full rounded-xl object-cover" />
               </div>
               <div>
                 <p className={`${inkTones[index % inkTones.length]} inline-block rounded-full px-3 py-1 text-xs tracking-widest uppercase`}>

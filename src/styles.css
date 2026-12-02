@@ -70,6 +70,54 @@
   scale: 0.96;
 }
 
+.reel-track {
+  padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
+}
+
+.reel-card {
+  width: min(22.5rem, calc(100vw - 3.25rem));
+}
+
+.reel-face {
+  display: flex;
+  height: auto;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.reel-photo {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.reel-photo img {
+  display: block;
+  width: calc(100% - 0.5rem);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  margin: 0.25rem;
+  max-width: none;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.reel-copy {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: 0.6rem 0.85rem 0.45rem;
+}
+
+.reel-scroll {
+  scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
+  scrollbar-width: none;
+}
+
+.reel-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

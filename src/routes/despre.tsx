@@ -25,7 +25,7 @@ const essays = [
   },
   {
     title: "Fișierul, înainte de mașină",
-    body: "Preferăm PDF cu fonturile incluse. Dacă nu e gata, îl putem pregăti noi: logo și siglă, invitații, afișe, flyere, reviste, prelucrare de imagine, redimensionare, calibrare de culori. Un fișier curat contează mai mult decât unul mare.",
+    body: "Preferăm PDF cu fonturile incluse. Dacă nu e gata, îl putem pregăti noi: logo și siglă, afișe, flyere, reviste, prelucrare de imagine, redimensionare, calibrare de culori. Un fișier curat contează mai mult decât unul mare.",
   },
   {
     title: "Digital când e puțin, offset când crește",

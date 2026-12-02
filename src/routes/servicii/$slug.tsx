@@ -61,7 +61,7 @@ function ServicePage() {
             Cere ofertă pentru asta
           </Link>
         </div>
-        <img src={service.image} alt={service.imageAlt} className="aspect-[16/10] w-full rounded-3xl object-cover" />
+        <img src={service.image} alt={service.imageAlt} className="aspect-[2/1] w-full rounded-3xl object-cover" />
       </section>
 
       <section className="border-y border-line bg-surface">

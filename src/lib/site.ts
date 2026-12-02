@@ -115,19 +115,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "litere-si-invitatii",
-    title: "Invitații și afișe de eveniment",
-    kicker: "Hârtie de ocazie",
-    summary:
-      "Invitații de nuntă sau botez care se țin în mână înainte de eveniment, și afișe în aceeași familie vizuală.",
-    image: "/media/invitatii.jpeg",
-    imageAlt: "Invitații de nuntă și botez, cu afiș de bun venit",
-    items: [
-      { name: "Invitații de nuntă și botez", body: "Hârtie, pliere, personalizare. Spune-ne numărul și termenul — restul îl stabilim pe mostră." },
-      { name: "Afișe de eveniment", body: "Același eveniment poate avea și invitația, și afișul. Le ținem în aceeași familie vizuală." },
-    ],
-  },
-  {
     slug: "gravura-laser",
     title: "Gravură laser",
     kicker: "În material, nu doar pe el",
@@ -139,22 +126,10 @@ export const services: Service[] = [
       { name: "Obiecte promo", body: "Pixuri metalice, brelocuri, plăcuțe de premiu. Serii mici, fără clișeu." },
     ],
   },
-  {
-    slug: "cabina-foto",
-    title: "Cabină foto",
-    kicker: "Magia din cutie",
-    summary: "Cabină pentru nunți, botezuri și petreceri de firmă. Oamenii pleacă cu o poză, nu doar cu o amintire.",
-    image: "/media/gifts.jpg",
-    imageAlt: "Recuzită de cabină foto pentru nunți și botezuri",
-    items: [
-      { name: "Nunți și botezuri", body: "Recuzită, fundal, print pe loc. Spune-ne data și sala." },
-      { name: "Evenimente de firmă", body: "Aceeași cabină, altă recuzită. Brandul poate sta pe ramă, nu pe fețele oamenilor." },
-    ],
-  },
 ];
 
 export const departments = [
-  { title: "Design", points: ["Logo și siglă", "Invitații", "Afișe și flyere", "Reviste"] },
+  { title: "Design", points: ["Logo și siglă", "Afișe și flyere", "Reviste"] },
   { title: "Grafică", points: ["Prelucrare de imagini", "Redimensionare", "Calibrare de culori", "Efecte și focalizare"] },
   { title: "Tipografie", points: ["Legătorie", "Multiplicare", "Print foto", "Laminare și plastifiere"] },
   { title: "Editură", points: ["Tipar digital", "Multiplicare rapidă", "Broșuri", "Reviste și afișe"] },
