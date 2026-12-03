@@ -109,11 +109,6 @@ export function ServiceReel() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 text-center">
-            <Link to="/servicii" className="inline-flex min-h-11 items-center text-sm font-medium text-magenta">
-              Tot catalogul
-            </Link>
-          </div>
         </div>
       </section>
     );
@@ -137,9 +132,6 @@ export function ServiceReel() {
             {services[active]?.title}
           </p>
         </div>
-        <Link to="/servicii" className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-magenta">
-          Tot catalogul
-        </Link>
       </div>
 
       <div
