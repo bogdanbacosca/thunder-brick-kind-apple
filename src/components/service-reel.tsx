@@ -167,6 +167,16 @@ export function ServiceReel() {
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
+                  {item.items.length > 0 && (
+                    <ul className="mt-2 hidden space-y-1 text-xs leading-snug text-ink-soft xl:block">
+                      {item.items.slice(0, 3).map((sub) => (
+                        <li key={sub.name} className="flex items-start gap-1.5">
+                          <span className="mt-[0.35rem] size-1 shrink-0 rounded-full bg-current opacity-50" />
+                          <span>{sub.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <span className="mt-auto inline-flex min-h-9 items-center gap-1 pt-1 text-sm font-medium text-magenta">
                     Detalii
                     <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
