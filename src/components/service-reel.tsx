@@ -1,13 +1,29 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { services, toneClass } from "@/lib/site";
+import { Rise } from "@/components/rise";
 
 const steps = Math.max(1, services.length - 1);
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return isMobile;
+}
+
 export function ServiceReel() {
   const reduce = useReducedMotion();
+  const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
@@ -22,6 +38,7 @@ export function ServiceReel() {
   const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
+    if (isMobile) return;
     const next = Math.min(services.length - 1, Math.round(value * steps));
     setActive((current) => (current === next ? current : next));
   });
@@ -37,6 +54,7 @@ export function ServiceReel() {
   }, []);
 
   useLayoutEffect(() => {
+    if (isMobile || reduce) return;
     const viewport = viewportRef.current;
     const track = trackRef.current;
     if (!viewport || !track) return;
@@ -48,7 +66,58 @@ export function ServiceReel() {
     observer.observe(viewport);
     observer.observe(track);
     return () => observer.disconnect();
-  }, [reduce]);
+  }, [reduce, isMobile]);
+
+  // Mobile: vertical stack, one-by-one scroll reveal
+  if (isMobile) {
+    return (
+      <section aria-label="Servicii" className="bg-paper px-5 pt-10 pb-16">
+        <div className="mx-auto max-w-2xl">
+          <div className="mb-6">
+            <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
+            <h2 className="mt-1 font-display text-3xl leading-none text-ink">Ce iese din atelier</h2>
+          </div>
+          <ul className="grid gap-6">
+            {services.map((item, index) => (
+              <li key={item.slug}>
+                <Rise delay={index * 0.05}>
+                  <Link
+                    to="/servicii/$slug"
+                    params={{ slug: item.slug }}
+                    className="group block overflow-hidden rounded-3xl border border-line bg-surface"
+                  >
+                    <div className={`reel-photo ${toneClass(item.slug)}`}>
+                      <img src={item.image} alt={item.imageAlt} />
+                    </div>
+                    <div className="reel-copy px-4 py-3">
+                      <p
+                        className={`${toneClass(item.slug)} w-fit rounded-full px-3 py-1 text-xs tracking-widest uppercase`}
+                      >
+                        {item.kicker}
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl leading-none text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
+                      <span className="mt-3 inline-flex min-h-9 items-center gap-1 text-sm font-medium text-magenta">
+                        Detalii
+                        <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </Link>
+                </Rise>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 text-center">
+            <Link to="/servicii" className="inline-flex min-h-11 items-center text-sm font-medium text-magenta">
+              Tot catalogul
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const stage = (
     <div className={`bg-paper ${reduce ? "" : "flex h-full min-h-0 flex-col"}`}>
