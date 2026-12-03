@@ -78,6 +78,12 @@
   width: min(22.5rem, calc(100vw - 3.25rem));
 }
 
+@media (min-width: 1280px) {
+  .reel-card {
+    width: min(28rem, calc(100vw - 4rem));
+  }
+}
+
 .reel-face {
   display: flex;
   height: auto;
