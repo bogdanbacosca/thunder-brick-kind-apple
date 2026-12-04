@@ -170,7 +170,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <Mark className="h-10 w-auto max-w-[200px] object-contain object-left" />
+            <Mark src="/logo-white-c.png" className="h-10 w-auto max-w-[200px] object-contain object-left" />
           </div>
           <p className="mt-4 max-w-sm text-paper/80">{shop.tagline} Copycenter, tipar și personalizare în Roman.</p>
           <a
