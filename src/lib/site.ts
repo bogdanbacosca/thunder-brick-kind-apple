@@ -66,8 +66,8 @@ export const services: Service[] = [
         body: "Afișe pentru eveniment sau loc. Calendare de buzunar, birou sau perete — un an de prezență pe un perete.",
       },
       {
-        name: "Foi cu antet și tipizate",
-        body: "Antetul personalizează orice document ieftin. Tipizatele țin biroul în același format.",
+        name: "Formulare autocopiative",
+        body: "Ideal pentru facturi, avize, comenzi și procese-verbale. Obții mai multe exemplare completate simultan, fără indigo.",
       },
       {
         name: "Plase CAD",
@@ -75,18 +75,18 @@ export const services: Service[] = [
       },
       {
         name: "Scanare și finisare",
-        body: "Cărți, cataloage, acte, planșe. Îndosariere, plastifiere, tăiere, big și falt.",
+        body: "Scanăm documente, cărți, planșe și cataloage. Îndosariere, plastifiere, capsare și tăiere pentru un aspect profesional.",
       },
     ],
   },
   {
     slug: "print-mari-dimensiuni",
     title: "Print de mari dimensiuni",
-    kicker: "Fațade, stradă, vitrină",
+    kicker: "Reclame care se văd de departe",
     summary:
-      "Bannere, autocolante și mesh pentru exterior. Materialul se alege după lumină, vânt și cât trebuie să țină.",
+      "Producem bannere, mesh și autocolante pentru fațade, vitrine și panouri publicitare, cu materiale alese pentru fiecare tip de expunere.",
     image: "/media/hero-press.jpg",
-    imageAlt: "Plotter Epson pentru print de mari dimensiuni",
+    imageAlt: "Plotter Mimaki pentru print de mari dimensiuni",
     items: [
       {
         name: "Banner frontlit",
@@ -111,10 +111,6 @@ export const services: Service[] = [
       {
         name: "Window graphic",
         body: "Folie one-way vision: grafică pe geam, vedere din interior. Și folie tip sablare, când vrei discret.",
-      },
-      {
-        name: "Canvas și steaguri",
-        body: "Tablouri canvas sau multi-canvas, plus steaguri personalizate.",
       },
     ],
   },
@@ -149,7 +145,7 @@ export const services: Service[] = [
     title: "Cadouri personalizate",
     kicker: "Pentru oameni, nu doar pentru brand",
     summary:
-      "Căni, magneți, ardezie, puzzle, perne, brelocuri. Cadoul de firmă sau de eveniment, făcut pe comandă.",
+      "Căni, magneți, ardezie, tablouri canvas, puzzle, perne, brelocuri. Cadoul de firmă sau de eveniment, făcut pe comandă.",
     image: "/media/cadouri-personalizate.jpeg",
     imageAlt: "Căni, piatră de ardezie, puzzle, magneți și insigne personalizate",
     items: [
@@ -166,12 +162,28 @@ export const services: Service[] = [
         body: "Suport mai greu, mai puțin „plastic”. Pentru cadouri care trebuie să se simtă solide.",
       },
       {
-        name: "Ceasuri",
-        body: "Personalizate pentru aniversări de firmă sau cadouri către parteneri.",
+        name: "Tablouri Canvas",
+        body: "Imprimare pe canvas în formatele A4, A3, A2, A1 și A0. Fotografii, ilustrații și reproduceri gata de expus.",
       },
       {
         name: "Tricouri",
         body: "Și în zona de cadou, nu doar de uniformă: echipe, nunți, echipe de proiect.",
+      },
+      {
+        name: "Mape plusate",
+        body: "Mape elegante pentru diplome, certificate, legitimații și documente oficiale. Disponibile în diverse culori și formate.",
+      },
+      {
+        name: "Insigne personalizate",
+        body: "Insigne rotunde personalizate cu logo, fotografie sau mesaj.",
+      },
+      {
+        name: "Brelocuri personalizate",
+        body: "Brelocuri foto sau din lemn gravate, personalizate cu imagini, nume, logo-uri sau mesaje speciale.",
+      },
+      {
+        name: "Cocarde personalizate",
+        body: "Cocarde pentru absolvire, concursuri, evenimente și ceremonii, personalizate cu text, logo sau culorile dorite.",
       },
     ],
   },
@@ -197,12 +209,8 @@ export const services: Service[] = [
         body: "Față iluminată, când mesajul trebuie să se vadă și seara.",
       },
       {
-        name: "Litere volumetrice",
-        body: "Pentru firmă, recepție sau eveniment. Se văd din unghi, nu doar din față.",
-      },
-      {
-        name: "Display de interior",
-        body: "Panouri și sisteme pentru spații în care bannerul de stradă ar fi prea brut.",
+        name: "Litere din polistiren",
+        body: "Litere și logo-uri volumetrice din polistiren pentru evenimente, vitrine, decoruri foto și promovare în interior.",
       },
     ],
   },
@@ -216,12 +224,20 @@ export const services: Service[] = [
     imageAlt: "Cap de laser gravat pe lemn",
     items: [
       {
-        name: "Lemn și piele",
-        body: "Plăcuțe, coperți, obiecte de birou. Fișierul curat contează mai mult decât dimensiunea.",
+        name: "Gravură pe lemn",
+        body: "Plăcuțe, brelocuri, decoruri și obiecte personalizate realizate prin gravură și decupare laser.",
       },
       {
         name: "Obiecte promo",
         body: "Pixuri metalice, brelocuri, plăcuțe de premiu. Serii mici, fără clișeu.",
+      },
+      {
+        name: "Plăcuțe și ecusoane",
+        body: "Personalizate prin gravură pe Metalex auriu sau argintiu, pentru birouri, recepții, cabinete și spații comerciale.",
+      },
+      {
+        name: "Plexiglas auriu gravat",
+        body: "Plăcuțe premium pentru birouri, premii, semnalistică și personalizare, cu aspect elegant de metal auriu.",
       },
     ],
   },
@@ -277,18 +293,34 @@ export function serviceBySlug(slug: string) {
 export const departments = [
   {
     title: "Design",
-    points: ["Logo și identitate vizuală", "Layout pentru afișe, flyere și mape", "Pregătire și corectare de fișiere"],
+    points: [
+      "Logo și identitate vizuală",
+      "Layout pentru afișe, flyere și mape",
+      "Pregătire și corectare de fișiere",
+    ],
   },
   {
     title: "Grafică",
-    points: ["Prelucrare de imagine", "Calibrare de culori", "Adaptare pentru suporturi diferite (hârtie, mesh, canvas)"],
+    points: [
+      "Prelucrare de imagine",
+      "Calibrare de culori",
+      "Adaptare pentru suporturi diferite (hârtie, mesh, canvas)",
+    ],
   },
   {
     title: "Tipografie",
-    points: ["Tipar digital pentru serii mici", "Tipar offset pentru tiraje mari", "Plot CAD până la A0+"],
+    points: [
+      "Tipar digital pentru serii mici",
+      "Tipar offset pentru tiraje mari",
+      "Plot CAD până la A0+",
+    ],
   },
   {
     title: "Editură",
-    points: ["Broșuri, reviste și cataloage", "Legătorie și finisaje", "Verificare finală înainte de predare"],
+    points: [
+      "Broșuri, reviste și cataloage",
+      "Legătorie și finisaje",
+      "Verificare finală înainte de predare",
+    ],
   },
 ] as const;
