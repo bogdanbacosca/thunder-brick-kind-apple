@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { finishes, serviceBySlug, services } from "@/lib/site";
 import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
+import { Images } from "lucide-react";
+import { openWork } from "@/lib/gallery";
+import { SubcategoryButton } from "@/components/work-gallery";
 
 export const Route = createFileRoute("/servicii/$slug")({
   beforeLoad: ({ params }) => {
@@ -53,15 +56,40 @@ function ServicePage() {
             {service.title}
           </TextReveal>
           <p className="mt-5 max-w-xl text-lg text-ink-soft">{service.summary}</p>
-          <Link
-            to="/contact"
-            search={{ serviciu: service.slug }}
-            className="tap mt-8 inline-flex rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
-          >
-            Cere ofertă pentru asta
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/contact"
+              search={{ serviciu: service.slug }}
+              className="tap inline-flex rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
+            >
+              Cere ofertă pentru asta
+            </Link>
+            <button
+              type="button"
+              onClick={() => openWork(service.slug)}
+              className="tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink"
+            >
+              <Images className="size-4" />
+              Galeria lucrărilor
+            </button>
+          </div>
         </div>
-        <img src={service.image} alt={service.imageAlt} className="aspect-[2/1] w-full rounded-3xl object-cover" />
+        <button
+          type="button"
+          onClick={() => openWork(service.slug)}
+          className="tap group relative block w-full overflow-hidden rounded-3xl text-left"
+          aria-label={`Deschide galeria ${service.title}`}
+        >
+          <img
+            src={service.image}
+            alt={service.imageAlt}
+            className="aspect-[2/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm text-surface">
+            <Images className="size-4" />
+            Vezi lucrările
+          </span>
+        </button>
       </section>
 
       <section className="border-y border-line bg-surface">
@@ -69,12 +97,11 @@ function ServicePage() {
           <TextReveal tag="h2" className="font-display text-3xl text-ink">
             Ce intră aici
           </TextReveal>
-          <ul className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             {service.items.map((item, index) => (
-              <li key={item.name} className="border-t border-line pt-4">
+              <li key={item.slug}>
                 <Rise delay={(index % 4) * 0.05}>
-                  <h3 className="font-display text-2xl text-ink">{item.name}</h3>
-                  <p className="mt-2 text-sm text-ink-soft">{item.body}</p>
+                  <SubcategoryButton service={service} item={item} />
                 </Rise>
               </li>
             ))}

@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Images } from "lucide-react";
 import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
+import { ItemCover } from "@/components/work-gallery";
+import { openWork } from "@/lib/gallery";
 import { inkTones, services, toneClass } from "@/lib/site";
 
 export const Route = createFileRoute("/servicii/")({
@@ -27,31 +30,67 @@ function ServicesIndex() {
             De la o carte de vizită la fațada clădirii.
           </TextReveal>
           <p className="mt-5 max-w-xl text-lg text-surface/90">
-            Alege piesa. Pe pagina ei sunt materialele și finisajele cu care lucrăm în Roman.
+            Alege piesa. Miniatura deschide galeria de lucrări.
           </p>
         </div>
       </section>
-      <ul className="mx-auto grid max-w-6xl gap-5 px-5 py-12">
+      <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-5 py-12">
         {services.map((item, index) => (
           <li key={item.slug}>
             <Rise delay={index * 0.04}>
-              <Link
-                to="/servicii/$slug"
-                params={{ slug: item.slug }}
-                className="grid items-center gap-5 rounded-3xl bg-surface p-3 sm:grid-cols-[180px_1fr_auto] sm:p-4"
-              >
-              <div className={`${toneClass(item.slug)} rounded-2xl p-1`}>
-                <img src={item.image} alt="" className="aspect-[2/1] w-full rounded-xl object-cover" />
-              </div>
-              <div>
-                <p className={`${inkTones[index % inkTones.length]} inline-block rounded-full px-3 py-1 text-xs tracking-widest uppercase`}>
-                  {String(index + 1).padStart(2, "0")} · {item.kicker}
-                </p>
-                <h2 className="mt-2 font-display text-3xl text-ink">{item.title}</h2>
-                <p className="mt-2 max-w-xl text-sm text-ink-soft">{item.summary}</p>
-              </div>
-              <span className="hidden pr-3 text-sm font-medium text-magenta sm:inline">Deschide</span>
-              </Link>
+              <article className="grid min-w-0 grid-cols-1 items-center gap-5 rounded-3xl bg-surface p-3 sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)] sm:p-4">
+                <button
+                  type="button"
+                  onClick={() => openWork(item.slug)}
+                  className={`${toneClass(item.slug)} tap rounded-2xl p-1 text-left`}
+                  aria-label={`Deschide galeria ${item.title}`}
+                >
+                  <span className="relative block">
+                    <img src={item.image} alt="" className="aspect-[2/1] w-full rounded-xl object-cover" />
+                    <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-xs text-surface">
+                      <Images className="size-3.5" />
+                      Galerie
+                    </span>
+                  </span>
+                </button>
+                <div className="min-w-0">
+                  <p className={`${inkTones[index % inkTones.length]} inline-block rounded-full px-3 py-1 text-xs tracking-widest uppercase`}>
+                    {String(index + 1).padStart(2, "0")} · {item.kicker}
+                  </p>
+                  <button type="button" onClick={() => openWork(item.slug)} className="mt-2 block text-left">
+                    <h2 className="font-display text-3xl text-ink">{item.title}</h2>
+                  </button>
+                  <p className="mt-2 max-w-xl text-sm text-ink-soft">{item.summary}</p>
+                  <ul className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                    {item.items.map((sub) => (
+                      <li key={sub.slug} className="shrink-0">
+                        <button
+                          type="button"
+                          title={sub.name}
+                          aria-label={`Galeria ${sub.name}`}
+                          onClick={() => openWork(item.slug, sub.slug)}
+                          className="tap relative size-12 overflow-hidden rounded-xl border border-line"
+                        >
+                          <ItemCover
+                            serviceSlug={item.slug}
+                            itemSlug={sub.slug}
+                            fallback={item.image}
+                            alt=""
+                            className="size-full object-cover"
+                          />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to="/servicii/$slug"
+                    params={{ slug: item.slug }}
+                    className="mt-2 inline-flex text-sm font-medium text-magenta"
+                  >
+                    Detalii serviciu
+                  </Link>
+                </div>
+              </article>
             </Rise>
           </li>
         ))}

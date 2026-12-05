@@ -1,11 +1,73 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { services, toneClass } from "@/lib/site";
+import { ArrowUpRight, Images } from "lucide-react";
+import { services, toneClass, type Service } from "@/lib/site";
 import { Rise } from "@/components/rise";
+import { ItemCover } from "@/components/work-gallery";
+import { openWork } from "@/lib/gallery";
 
 const steps = Math.max(1, services.length - 1);
+
+function ServiceFace({ item }: { item: Service }) {
+  return (
+    <article className="reel-face w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface">
+      <button
+        type="button"
+        onClick={() => openWork(item.slug)}
+        className={`reel-photo tap block w-full p-0 text-left ${toneClass(item.slug)}`}
+        aria-label={`Deschide galeria ${item.title}`}
+      >
+        <img src={item.image} alt={item.imageAlt} />
+        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-surface">
+          <Images className="size-3.5" />
+          Galerie
+        </span>
+      </button>
+      <div className="reel-copy min-w-0">
+        <p className={`${toneClass(item.slug)} w-fit rounded-full px-3 py-1 text-xs tracking-widest uppercase`}>
+          {item.kicker}
+        </p>
+        <button type="button" onClick={() => openWork(item.slug)} className="mt-2 text-left">
+          <h3 className="font-display text-2xl leading-none text-balance text-ink">{item.title}</h3>
+        </button>
+        <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
+        <ul className="mt-3 flex w-full min-w-0 gap-2 overflow-x-auto pb-1">
+          {item.items.map((sub) => (
+            <li key={sub.slug} className="shrink-0">
+              <button
+                type="button"
+                title={sub.name}
+                aria-label={`Galeria ${sub.name}`}
+                onClick={() => openWork(item.slug, sub.slug)}
+                className="tap relative size-12 overflow-hidden rounded-xl border border-line bg-paper"
+              >
+                <ItemCover
+                  serviceSlug={item.slug}
+                  itemSlug={sub.slug}
+                  fallback={item.image}
+                  alt=""
+                  className="size-full object-cover"
+                />
+                <span className="pointer-events-none absolute right-0.5 bottom-0.5 grid size-5 place-items-center rounded-full bg-ink/85 text-surface">
+                  <Images className="size-3" />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to="/servicii/$slug"
+          params={{ slug: item.slug }}
+          className="mt-auto inline-flex min-h-9 items-center gap-1 pt-1 text-sm font-medium text-magenta"
+        >
+          Detalii
+          <ArrowUpRight className="size-4" />
+        </Link>
+      </div>
+    </article>
+  );
+}
 
 export function ServiceReel() {
   const reduce = useReducedMotion();
@@ -54,41 +116,17 @@ export function ServiceReel() {
 
   return (
     <>
-      {/* Mobile / tablet: vertical stack with scroll reveal — shown below lg */}
-      <section aria-label="Servicii" className="bg-paper px-5 pt-10 pb-16 lg:hidden">
+      <section aria-label="Servicii" className="overflow-x-clip bg-paper px-5 pt-10 pb-16 lg:hidden">
         <div className="mx-auto max-w-2xl">
           <div className="mb-6">
             <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
             <h2 className="mt-1 font-display text-3xl leading-none text-ink">Ce iese din atelier</h2>
           </div>
-          <ul className="grid gap-6">
+          <ul className="grid grid-cols-1 gap-6">
             {services.map((item, index) => (
               <li key={item.slug}>
                 <Rise delay={index * 0.05}>
-                  <Link
-                    to="/servicii/$slug"
-                    params={{ slug: item.slug }}
-                    className="group block overflow-hidden rounded-3xl border border-line bg-surface"
-                  >
-                    <div className={`reel-photo ${toneClass(item.slug)}`}>
-                      <img src={item.image} alt={item.imageAlt} />
-                    </div>
-                    <div className="reel-copy px-4 py-3">
-                      <p
-                        className={`${toneClass(item.slug)} w-fit rounded-full px-3 py-1 text-xs tracking-widest uppercase`}
-                      >
-                        {item.kicker}
-                      </p>
-                      <h3 className="mt-2 font-display text-2xl leading-none text-ink">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
-                      <span className="mt-3 inline-flex min-h-9 items-center gap-1 text-sm font-medium text-magenta">
-                        Detalii
-                        <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-                  </Link>
+                  <ServiceFace item={item} />
                 </Rise>
               </li>
             ))}
@@ -96,7 +134,6 @@ export function ServiceReel() {
         </div>
       </section>
 
-      {/* Desktop reel — shown at lg and up */}
       <section
         ref={sectionRef}
         aria-label="Servicii"
@@ -130,7 +167,7 @@ export function ServiceReel() {
               ref={viewportRef}
               className={
                 reduce
-                  ? "reel-viewport overflow-x-auto reel-scroll"
+                  ? "reel-viewport reel-scroll overflow-x-auto"
                   : "reel-viewport flex min-h-0 flex-1 items-start overflow-hidden"
               }
             >
@@ -141,40 +178,7 @@ export function ServiceReel() {
               >
                 {services.map((item) => (
                   <li key={item.slug} className={`reel-card shrink-0 ${reduce ? "is-static snap-start" : ""}`}>
-                    <Link
-                      to="/servicii/$slug"
-                      params={{ slug: item.slug }}
-                      className="reel-face group overflow-hidden rounded-3xl border border-line bg-surface"
-                    >
-                      <div className={`reel-photo ${toneClass(item.slug)}`}>
-                        <img src={item.image} alt={item.imageAlt} />
-                      </div>
-                      <div className="reel-copy">
-                        <p
-                          className={`${toneClass(item.slug)} w-fit rounded-full px-3 py-1 text-xs tracking-widest uppercase`}
-                        >
-                          {item.kicker}
-                        </p>
-                        <h3 className="mt-2 font-display text-xl leading-none text-balance text-ink sm:text-2xl">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
-                        {item.items.length > 0 && (
-                          <ul className="mt-2 hidden space-y-1 text-xs leading-snug text-ink-soft xl:block">
-                            {item.items.slice(0, 3).map((sub) => (
-                              <li key={sub.name} className="flex items-start gap-1.5">
-                                <span className="mt-[0.35rem] size-1 shrink-0 rounded-full bg-current opacity-50" />
-                                <span>{sub.name}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        <span className="mt-auto inline-flex min-h-9 items-center gap-1 pt-1 text-sm font-medium text-magenta">
-                          Detalii
-                          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </span>
-                      </div>
-                    </Link>
+                    <ServiceFace item={item} />
                   </li>
                 ))}
               </motion.ul>

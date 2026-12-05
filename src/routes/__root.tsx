@@ -11,6 +11,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { ChromaShift } from "@/components/chroma-shift";
+import { GalleryHost } from "@/components/work-gallery";
 import { Footer, Header } from "@/components/shell";
 import appCss from "../styles.css?url";
 
@@ -81,6 +82,7 @@ function RootComponent() {
         </AnimatePresence>
         <Footer />
       </div>
+      <GalleryHost />
     </MotionConfig>
   );
 }

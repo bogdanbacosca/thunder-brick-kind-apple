@@ -1,0 +1,58 @@
+Galerie Color Print Roman
+=========================
+
+Pune pozele și filmările în dosarul subcategoriei. La următoarea publicare apar în site,
+fără să modifici codul.
+
+Unde:
+  public/galerie/<categorie>/<subcategorie>/
+
+Acceptat: jpg, jpeg, png, webp, gif, avif, mp4, webm, mov, m4v
+
+Reguli:
+  - coperta.jpg (sau .png / .webp) devine miniatura. Dacă lipsește, se folosește prima poză, alfabetic.
+  - Fișierele care încep cu _ sunt mostre. Dispar din galerie imediat ce adaugi un fișier normal în același dosar.
+  - Poți șterge mostrele (_mostra.jpg, _mostra.mp4) și pozele coperta.jpg pe care vrei să le înlocuiești.
+
+Exemplu:
+  public/galerie/cadouri-personalizate/cani/nunta-01.jpg
+  public/galerie/cadouri-personalizate/cani/nunta-02.jpg
+  public/galerie/cadouri-personalizate/cani/clip.mp4
+
+Dosare:
+  public/galerie/tipar-digital/copiere-si-imprimare/
+  public/galerie/tipar-digital/flyere-si-pliante/
+  public/galerie/tipar-digital/carti-de-vizita/
+  public/galerie/tipar-digital/mape-de-prezentare/
+  public/galerie/tipar-digital/brosuri-si-reviste/
+  public/galerie/tipar-digital/afise-si-calendare/
+  public/galerie/tipar-digital/formulare-autocopiative/
+  public/galerie/tipar-digital/plase-cad/
+  public/galerie/tipar-digital/scanare-si-finisare/
+  public/galerie/print-mari-dimensiuni/banner-frontlit/
+  public/galerie/print-mari-dimensiuni/banner-blockout/
+  public/galerie/print-mari-dimensiuni/banner-backlit/
+  public/galerie/print-mari-dimensiuni/mesh/
+  public/galerie/print-mari-dimensiuni/autocolante/
+  public/galerie/print-mari-dimensiuni/window-graphic/
+  public/galerie/produse-promotionale/pixuri/
+  public/galerie/produse-promotionale/notebook-uri-si-agende/
+  public/galerie/produse-promotionale/brelocuri/
+  public/galerie/produse-promotionale/tricouri-veste-geci/
+  public/galerie/cadouri-personalizate/cani/
+  public/galerie/cadouri-personalizate/magneti/
+  public/galerie/cadouri-personalizate/pietre-de-ardezie/
+  public/galerie/cadouri-personalizate/tablouri-canvas/
+  public/galerie/cadouri-personalizate/tricouri/
+  public/galerie/cadouri-personalizate/mape-plusate/
+  public/galerie/cadouri-personalizate/insigne-personalizate/
+  public/galerie/cadouri-personalizate/brelocuri-personalizate/
+  public/galerie/cadouri-personalizate/cocarde-personalizate/
+  public/galerie/sisteme-de-afisare/roll-up/
+  public/galerie/sisteme-de-afisare/people-stopper/
+  public/galerie/sisteme-de-afisare/casete-si-lightbox/
+  public/galerie/sisteme-de-afisare/litere-din-polistiren/
+  public/galerie/gravura-laser/gravura-pe-lemn/
+  public/galerie/gravura-laser/obiecte-promo/
+  public/galerie/gravura-laser/placute-si-ecusoane/
+  public/galerie/gravura-laser/plexiglas-auriu-gravat/

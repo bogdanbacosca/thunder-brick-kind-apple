@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DespreRouteImport } from './routes/despre'
+import { Route as LucrariRouteImport } from './routes/lucrari'
 import { Route as ServiciiIndexRouteImport } from './routes/servicii/index'
 import { Route as ServiciiSlugRouteImport } from './routes/servicii/$slug'
 
@@ -30,6 +31,11 @@ const DespreRoute = DespreRouteImport.update({
   path: '/despre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LucrariRoute = LucrariRouteImport.update({
+  id: '/lucrari',
+  path: '/lucrari',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServiciiIndexRoute = ServiciiIndexRouteImport.update({
   id: '/servicii/',
   path: '/servicii/',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
+  '/lucrari': typeof LucrariRoute
   '/servicii/$slug': typeof ServiciiSlugRoute
   '/servicii/': typeof ServiciiIndexRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
+  '/lucrari': typeof LucrariRoute
   '/servicii/$slug': typeof ServiciiSlugRoute
   '/servicii': typeof ServiciiIndexRoute
 }
@@ -60,22 +68,32 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
+  '/lucrari': typeof LucrariRoute
   '/servicii/$slug': typeof ServiciiSlugRoute
   '/servicii/': typeof ServiciiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/despre' | '/servicii/$slug' | '/servicii/'
+  fullPaths:
+    '/' | '/contact' | '/despre' | '/lucrari' | '/servicii/$slug' | '/servicii/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/despre' | '/servicii/$slug' | '/servicii'
+  to:
+    '/' | '/contact' | '/despre' | '/lucrari' | '/servicii/$slug' | '/servicii'
   id:
-    '__root__' | '/' | '/contact' | '/despre' | '/servicii/$slug' | '/servicii/'
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/despre'
+    | '/lucrari'
+    | '/servicii/$slug'
+    | '/servicii/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   DespreRoute: typeof DespreRoute
+  LucrariRoute: typeof LucrariRoute
   ServiciiSlugRoute: typeof ServiciiSlugRoute
   ServiciiIndexRoute: typeof ServiciiIndexRoute
 }
@@ -103,6 +121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DespreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lucrari': {
+      id: '/lucrari'
+      path: '/lucrari'
+      fullPath: '/lucrari'
+      preLoaderRoute: typeof LucrariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servicii/': {
       id: '/servicii/'
       path: '/servicii'
@@ -124,6 +149,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   DespreRoute: DespreRoute,
+  LucrariRoute: LucrariRoute,
   ServiciiSlugRoute: ServiciiSlugRoute,
   ServiciiIndexRoute: ServiciiIndexRoute,
 }

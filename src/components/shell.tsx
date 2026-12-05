@@ -9,6 +9,7 @@ const links = [
   { to: "/", label: "Acasă" },
   { to: "/despre", label: "Despre" },
   { to: "/servicii", label: "Servicii" },
+  { to: "/lucrari", label: "Lucrări" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -52,7 +53,7 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Color Print Roman">
           <Mark className="h-10 w-auto max-w-[200px] object-contain object-left" />
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Principal">
           {links.map((link) =>
             link.to === "/servicii" ? (
               <div
@@ -210,6 +211,9 @@ export function Footer() {
       <div className="border-t border-paper/15">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-paper/60">
           <p>© {new Date().getFullYear()} Color Print Roman</p>
+          <Link to="/lucrari" className="text-paper">
+            Lucrări
+          </Link>
           <Link to="/contact" className="text-paper">
             Hai să colaborăm
           </Link>

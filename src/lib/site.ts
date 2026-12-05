@@ -17,6 +17,7 @@ export const shop = {
 } as const;
 
 export type CatalogItem = {
+  slug: string;
   name: string;
   body: string;
 };
@@ -42,38 +43,47 @@ export const services: Service[] = [
     imageAlt: "Mașină de tipar digital Konica Minolta AccurioPress",
     items: [
       {
+        slug: "copiere-si-imprimare",
         name: "Copiere și imprimare",
         body: "Alb-negru sau color, serii mici și medii, de la documente la materiale de prezentare.",
       },
       {
+        slug: "flyere-si-pliante",
         name: "Flyere și pliante",
         body: "Cel mai scurt drum de la o ofertă la stradă. Pliantul are una sau mai multe îndoituri; flyerul stă întins.",
       },
       {
+        slug: "carti-de-vizita",
         name: "Cărți de vizită",
         body: "O față sau două, carton simplu sau special, laminare, lac selectiv. Prima impresie, pe un dreptunghi de carton.",
       },
       {
+        slug: "mape-de-prezentare",
         name: "Mape de prezentare",
         body: "Carton 300 g/mp, mat sau lucios. Clienții aleg de obicei matul: mai rigid, ține mai bine în timp.",
       },
       {
+        slug: "brosuri-si-reviste",
         name: "Broșuri și reviste",
         body: "Capsă, broșare sau spirală. Meniuri, cataloage, prezentări de companie. Plastifierea de copertă e opțională.",
       },
       {
+        slug: "afise-si-calendare",
         name: "Afișe și calendare",
         body: "Afișe pentru eveniment sau loc. Calendare de buzunar, birou sau perete — un an de prezență pe un perete.",
       },
       {
+        slug: "formulare-autocopiative",
         name: "Formulare autocopiative",
         body: "Ideal pentru facturi, avize, comenzi și procese-verbale. Obții mai multe exemplare completate simultan, fără indigo.",
       },
       {
+        slug: "plase-cad",
         name: "Plase CAD",
         body: "Plot pentru planuri de arhitectură, A4 până la A0+. Tăiere la format, împăturire, îndosariere.",
       },
       {
+        slug: "scanare-si-finisare",
         name: "Scanare și finisare",
         body: "Scanăm documente, cărți, planșe și cataloage. Îndosariere, plastifiere, capsare și tăiere pentru un aspect profesional.",
       },
@@ -89,26 +99,32 @@ export const services: Service[] = [
     imageAlt: "Plotter Mimaki pentru print de mari dimensiuni",
     items: [
       {
+        slug: "banner-frontlit",
         name: "Banner frontlit",
         body: "Pânză de poliester, alb mat, luminată din față. Panouri mari afară și print de rezoluție bună în interior.",
       },
       {
+        slug: "banner-blockout",
         name: "Banner blockout",
         body: "Trei straturi, miez negru, opac, printabil pe ambele fețe. Steaguri, panouri stradale, billboard.",
       },
       {
+        slug: "banner-backlit",
         name: "Banner backlit",
         body: "Se aprinde din spate: casete luminoase, lightbox, display iluminat.",
       },
       {
+        slug: "mesh",
         name: "Mesh",
         body: "Perforat, lasă vântul și lumina să treacă. Pentru fațade, unde un banner plin ar trage prea tare.",
       },
       {
+        slug: "autocolante",
         name: "Autocolante",
         body: "Personalizate sau colorate în masă și decupate. Pentru geam, mașină, panou.",
       },
       {
+        slug: "window-graphic",
         name: "Window graphic",
         body: "Folie one-way vision: grafică pe geam, vedere din interior. Și folie tip sablare, când vrei discret.",
       },
@@ -123,18 +139,22 @@ export const services: Service[] = [
     imageAlt: "Agendă, pix și tricou personalizate cu logo, plus flyer",
     items: [
       {
+        slug: "pixuri",
         name: "Pixuri",
         body: "Serii pentru târg, recepție sau kit de bun venit. Gravură sau print, după material.",
       },
       {
+        slug: "notebook-uri-si-agende",
         name: "Notebook-uri și agende",
         body: "Coperți personalizate pentru echipe, clienți sau conferințe.",
       },
       {
+        slug: "brelocuri",
         name: "Brelocuri",
         body: "Mici, ținute în buzunar. Utile când campania trebuie să rămână la îndemână.",
       },
       {
+        slug: "tricouri-veste-geci",
         name: "Tricouri, veste, geci",
         body: "Pentru echipe, evenimente și uniforme lejere. Personalizare pe textil.",
       },
@@ -150,38 +170,47 @@ export const services: Service[] = [
     imageAlt: "Căni, piatră de ardezie, puzzle, magneți și insigne personalizate",
     items: [
       {
+        slug: "cani",
         name: "Căni",
         body: "Pentru birou sau pentru un eveniment. Un obiect care se folosește, nu se aruncă în sertar.",
       },
       {
+        slug: "magneti",
         name: "Magneți",
         body: "Mici, de frigider sau de promoție. Buni când mesajul trebuie să rămână la vedere.",
       },
       {
+        slug: "pietre-de-ardezie",
         name: "Pietre de ardezie",
         body: "Suport mai greu, mai puțin „plastic”. Pentru cadouri care trebuie să se simtă solide.",
       },
       {
+        slug: "tablouri-canvas",
         name: "Tablouri Canvas",
         body: "Imprimare pe canvas în formatele A4, A3, A2, A1 și A0. Fotografii, ilustrații și reproduceri gata de expus.",
       },
       {
+        slug: "tricouri",
         name: "Tricouri",
         body: "Și în zona de cadou, nu doar de uniformă: echipe, nunți, echipe de proiect.",
       },
       {
+        slug: "mape-plusate",
         name: "Mape plusate",
         body: "Mape elegante pentru diplome, certificate, legitimații și documente oficiale. Disponibile în diverse culori și formate.",
       },
       {
+        slug: "insigne-personalizate",
         name: "Insigne personalizate",
         body: "Insigne rotunde personalizate cu logo, fotografie sau mesaj.",
       },
       {
+        slug: "brelocuri-personalizate",
         name: "Brelocuri personalizate",
         body: "Brelocuri foto sau din lemn gravate, personalizate cu imagini, nume, logo-uri sau mesaje speciale.",
       },
       {
+        slug: "cocarde-personalizate",
         name: "Cocarde personalizate",
         body: "Cocarde pentru absolvire, concursuri, evenimente și ceremonii, personalizate cu text, logo sau culorile dorite.",
       },
@@ -197,18 +226,22 @@ export const services: Service[] = [
     imageAlt: "Roll-up, people stopper, casete luminoase și litere volumetrice",
     items: [
       {
+        slug: "roll-up",
         name: "Roll-up",
         body: "Se deschide în câteva minute. Pentru prezentări, recepție, colț de târg.",
       },
       {
+        slug: "people-stopper",
         name: "People stopper",
         body: "Stand de podea care oprește privirea pe culoar sau la intrare. Compact, mobil, ușor de mutat.",
       },
       {
+        slug: "casete-si-lightbox",
         name: "Casete și lightbox",
         body: "Față iluminată, când mesajul trebuie să se vadă și seara.",
       },
       {
+        slug: "litere-din-polistiren",
         name: "Litere din polistiren",
         body: "Litere și logo-uri volumetrice din polistiren pentru evenimente, vitrine, decoruri foto și promovare în interior.",
       },
@@ -224,18 +257,22 @@ export const services: Service[] = [
     imageAlt: "Cap de laser gravat pe lemn",
     items: [
       {
+        slug: "gravura-pe-lemn",
         name: "Gravură pe lemn",
         body: "Plăcuțe, brelocuri, decoruri și obiecte personalizate realizate prin gravură și decupare laser.",
       },
       {
+        slug: "obiecte-promo",
         name: "Obiecte promo",
         body: "Pixuri metalice, brelocuri, plăcuțe de premiu. Serii mici, fără clișeu.",
       },
       {
+        slug: "placute-si-ecusoane",
         name: "Plăcuțe și ecusoane",
         body: "Personalizate prin gravură pe Metalex auriu sau argintiu, pentru birouri, recepții, cabinete și spații comerciale.",
       },
       {
+        slug: "plexiglas-auriu-gravat",
         name: "Plexiglas auriu gravat",
         body: "Plăcuțe premium pentru birouri, premii, semnalistică și personalizare, cu aspect elegant de metal auriu.",
       },

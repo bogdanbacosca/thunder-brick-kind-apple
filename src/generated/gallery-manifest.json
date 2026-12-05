@@ -1,0 +1,302 @@
+{
+  "cadouri-personalizate/brelocuri-personalizate": [
+    {
+      "src": "/galerie/cadouri-personalizate/brelocuri-personalizate/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "cadouri-personalizate/cani": [
+    {
+      "src": "/galerie/cadouri-personalizate/cani/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/cadouri-personalizate/cani/detaliu.jpg",
+      "file": "detaliu.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "cadouri-personalizate/cocarde-personalizate": [
+    {
+      "src": "/galerie/cadouri-personalizate/cocarde-personalizate/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "cadouri-personalizate/insigne-personalizate": [
+    {
+      "src": "/galerie/cadouri-personalizate/insigne-personalizate/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "cadouri-personalizate/magneti": [
+    {
+      "src": "/galerie/cadouri-personalizate/magneti/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "cadouri-personalizate/mape-plusate": [
+    {
+      "src": "/galerie/cadouri-personalizate/mape-plusate/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "cadouri-personalizate/pietre-de-ardezie": [
+    {
+      "src": "/galerie/cadouri-personalizate/pietre-de-ardezie/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "cadouri-personalizate/tablouri-canvas": [
+    {
+      "src": "/galerie/cadouri-personalizate/tablouri-canvas/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "cadouri-personalizate/tricouri": [
+    {
+      "src": "/galerie/cadouri-personalizate/tricouri/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "gravura-laser/gravura-pe-lemn": [
+    {
+      "src": "/galerie/gravura-laser/gravura-pe-lemn/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "gravura-laser/obiecte-promo": [
+    {
+      "src": "/galerie/gravura-laser/obiecte-promo/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "gravura-laser/placute-si-ecusoane": [
+    {
+      "src": "/galerie/gravura-laser/placute-si-ecusoane/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "gravura-laser/plexiglas-auriu-gravat": [
+    {
+      "src": "/galerie/gravura-laser/plexiglas-auriu-gravat/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "print-mari-dimensiuni/autocolante": [
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "print-mari-dimensiuni/banner-backlit": [
+    {
+      "src": "/galerie/print-mari-dimensiuni/banner-backlit/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "print-mari-dimensiuni/banner-blockout": [
+    {
+      "src": "/galerie/print-mari-dimensiuni/banner-blockout/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "print-mari-dimensiuni/banner-frontlit": [
+    {
+      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/_mostra.mp4",
+      "file": "_mostra.mp4",
+      "kind": "video",
+      "placeholder": true
+    }
+  ],
+  "print-mari-dimensiuni/mesh": [
+    {
+      "src": "/galerie/print-mari-dimensiuni/mesh/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "print-mari-dimensiuni/window-graphic": [
+    {
+      "src": "/galerie/print-mari-dimensiuni/window-graphic/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "produse-promotionale/brelocuri": [
+    {
+      "src": "/galerie/produse-promotionale/brelocuri/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "produse-promotionale/notebook-uri-si-agende": [
+    {
+      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "produse-promotionale/pixuri": [
+    {
+      "src": "/galerie/produse-promotionale/pixuri/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "produse-promotionale/tricouri-veste-geci": [
+    {
+      "src": "/galerie/produse-promotionale/tricouri-veste-geci/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "sisteme-de-afisare/casete-si-lightbox": [
+    {
+      "src": "/galerie/sisteme-de-afisare/casete-si-lightbox/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "sisteme-de-afisare/litere-din-polistiren": [
+    {
+      "src": "/galerie/sisteme-de-afisare/litere-din-polistiren/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "sisteme-de-afisare/people-stopper": [
+    {
+      "src": "/galerie/sisteme-de-afisare/people-stopper/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "sisteme-de-afisare/roll-up": [
+    {
+      "src": "/galerie/sisteme-de-afisare/roll-up/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "tipar-digital/afise-si-calendare": [
+    {
+      "src": "/galerie/tipar-digital/afise-si-calendare/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "tipar-digital/brosuri-si-reviste": [
+    {
+      "src": "/galerie/tipar-digital/brosuri-si-reviste/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "tipar-digital/carti-de-vizita": [
+    {
+      "src": "/galerie/tipar-digital/carti-de-vizita/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "tipar-digital/copiere-si-imprimare": [
+    {
+      "src": "/galerie/tipar-digital/copiere-si-imprimare/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "tipar-digital/flyere-si-pliante": [
+    {
+      "src": "/galerie/tipar-digital/flyere-si-pliante/coperta.jpg",
+      "file": "coperta.jpg",
+      "kind": "image",
+      "placeholder": false
+    }
+  ],
+  "tipar-digital/formulare-autocopiative": [
+    {
+      "src": "/galerie/tipar-digital/formulare-autocopiative/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "tipar-digital/mape-de-prezentare": [
+    {
+      "src": "/galerie/tipar-digital/mape-de-prezentare/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "tipar-digital/plase-cad": [
+    {
+      "src": "/galerie/tipar-digital/plase-cad/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
+  "tipar-digital/scanare-si-finisare": [
+    {
+      "src": "/galerie/tipar-digital/scanare-si-finisare/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ]
+}
