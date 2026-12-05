@@ -52,7 +52,7 @@ function WorksPage() {
                 Toată galeria
               </button>
             </div>
-            <ul className="work-grid mt-6">
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {service.items.map((item) => (
                 <li key={item.slug}>
                   <button
