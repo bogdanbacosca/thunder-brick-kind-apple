@@ -10,7 +10,7 @@ const steps = Math.max(1, services.length - 1);
 
 function ServiceFace({ item }: { item: Service }) {
   return (
-    <article className="reel-face w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface">
+    <article className="reel-face w-full min-w-0 overflow-hidden rounded-2xl border border-line bg-surface sm:rounded-3xl">
       <button
         type="button"
         onClick={() => openWork(item.slug)}
@@ -18,20 +18,20 @@ function ServiceFace({ item }: { item: Service }) {
         aria-label={`Deschide galeria ${item.title}`}
       >
         <img src={item.image} alt={item.imageAlt} />
-        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-surface">
-          <Images className="size-3.5" />
+        <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-surface sm:right-3 sm:bottom-3 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
+          <Images className="size-3 sm:size-3.5" />
           Galerie
         </span>
       </button>
       <div className="reel-copy min-w-0">
-        <p className={`${toneClass(item.slug)} w-fit rounded-full px-3 py-1 text-xs tracking-widest uppercase`}>
+        <p className={`${toneClass(item.slug)} w-fit rounded-full px-2.5 py-0.5 text-[0.65rem] tracking-widest uppercase sm:px-3 sm:py-1 sm:text-xs`}>
           {item.kicker}
         </p>
-        <button type="button" onClick={() => openWork(item.slug)} className="mt-2 text-left">
-          <h3 className="font-display text-2xl leading-none text-balance text-ink">{item.title}</h3>
+        <button type="button" onClick={() => openWork(item.slug)} className="mt-1.5 text-left sm:mt-2">
+          <h3 className="font-display text-xl leading-none text-balance text-ink sm:text-2xl">{item.title}</h3>
         </button>
-        <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
-        <ul className="mt-3 flex w-full min-w-0 gap-2 overflow-x-auto pb-1">
+        <p className="mt-1 text-sm leading-snug text-ink-soft sm:mt-1.5">{item.summary}</p>
+        <ul className="mt-2.5 flex w-full min-w-0 gap-1.5 overflow-x-auto pb-1 sm:mt-3 sm:gap-2">
           {item.items.map((sub) => (
             <li key={sub.slug} className="shrink-0">
               <button
@@ -39,7 +39,7 @@ function ServiceFace({ item }: { item: Service }) {
                 title={sub.name}
                 aria-label={`Galeria ${sub.name}`}
                 onClick={() => openWork(item.slug, sub.slug)}
-                className="tap relative size-12 overflow-hidden rounded-xl border border-line bg-paper"
+                className="tap relative size-10 overflow-hidden rounded-lg border border-line bg-paper sm:size-12 sm:rounded-xl"
               >
                 <ItemCover
                   serviceSlug={item.slug}
@@ -48,8 +48,8 @@ function ServiceFace({ item }: { item: Service }) {
                   alt=""
                   className="size-full object-cover"
                 />
-                <span className="pointer-events-none absolute right-0.5 bottom-0.5 grid size-5 place-items-center rounded-full bg-ink/85 text-surface">
-                  <Images className="size-3" />
+                <span className="pointer-events-none absolute right-0.5 bottom-0.5 grid size-4 place-items-center rounded-full bg-ink/85 text-surface sm:size-5">
+                  <Images className="size-2.5 sm:size-3" />
                 </span>
               </button>
             </li>
@@ -107,13 +107,13 @@ export function ServiceReel() {
 
   return (
     <>
-      <section aria-label="Servicii" className="overflow-x-clip bg-paper px-5 pt-10 pb-16 lg:hidden">
+      <section aria-label="Servicii" className="overflow-x-clip bg-paper px-4 pt-8 pb-12 sm:px-5 sm:pt-10 sm:pb-16 lg:hidden">
         <div className="mx-auto max-w-2xl">
-          <div className="mb-6">
+          <div className="mb-5 sm:mb-6">
             <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
-            <h2 className="mt-1 font-display text-3xl leading-none text-ink">Ce iese din atelier</h2>
+            <h2 className="mt-1 font-display text-2xl leading-none text-ink sm:text-3xl">Ce iese din atelier</h2>
           </div>
-          <ul className="grid grid-cols-1 gap-6">
+          <ul className="grid grid-cols-1 gap-5 sm:gap-6">
             {services.map((item, index) => (
               <li key={item.slug}>
                 <Rise delay={index * 0.05}>
@@ -145,7 +145,7 @@ export function ServiceReel() {
                     · {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
                   </span>
                 </p>
-                <h2 className="mt-1 font-display text-2xl leading-none text-balance text-ink sm:text-3xl">
+                <h2 className="mt-1 font-display text-2xl leading-none text-balance text-ink sm:text-3xl lg:text-4xl">
                   Ce iese din atelier
                 </h2>
                 <p className="sr-only" aria-live="polite">
@@ -159,13 +159,13 @@ export function ServiceReel() {
               className={
                 reduce
                   ? "reel-viewport reel-scroll overflow-x-auto"
-                  : "reel-viewport flex min-h-0 flex-1 items-start overflow-hidden"
+                  : "reel-viewport flex min-h-0 flex-1 items-center overflow-hidden"
               }
             >
               <motion.ul
                 ref={trackRef}
                 style={reduce ? undefined : { x }}
-                className={`reel-track flex w-max items-stretch gap-4 ${reduce ? "snap-x snap-mandatory" : ""}`}
+                className={`reel-track flex w-max items-stretch gap-3 sm:gap-4 ${reduce ? "snap-x snap-mandatory" : ""}`}
               >
                 {services.map((item) => (
                   <li key={item.slug} className={`reel-card shrink-0 ${reduce ? "is-static snap-start" : ""}`}>
