@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Images } from "lucide-react";
 import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
@@ -82,13 +82,6 @@ function ServicesIndex() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    to="/servicii/$slug"
-                    params={{ slug: item.slug }}
-                    className="mt-2 inline-flex text-sm font-medium text-magenta"
-                  >
-                    Detalii serviciu
-                  </Link>
                 </div>
               </article>
             </Rise>

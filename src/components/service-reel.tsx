@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Images } from "lucide-react";
+import { Images } from "lucide-react";
 import { services, toneClass, type Service } from "@/lib/site";
 import { Rise } from "@/components/rise";
 import { ItemCover } from "@/components/work-gallery";
@@ -56,14 +55,6 @@ function ServiceFace({ item }: { item: Service }) {
             </li>
           ))}
         </ul>
-        <Link
-          to="/servicii/$slug"
-          params={{ slug: item.slug }}
-          className="mt-auto inline-flex min-h-9 items-center gap-1 pt-1 text-sm font-medium text-magenta"
-        >
-          Detalii
-          <ArrowUpRight className="size-4" />
-        </Link>
       </div>
     </article>
   );
