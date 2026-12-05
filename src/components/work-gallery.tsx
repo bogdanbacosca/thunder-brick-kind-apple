@@ -61,7 +61,7 @@ export function ItemCover({
   className?: string;
 }) {
   const cover = coverFor(serviceSlug, itemSlug, fallback);
-  const fitted = ["absolute inset-0 h-full w-full object-cover", className].filter(Boolean).join(" ");
+  const fitted = ["gallery-media", className].filter(Boolean).join(" ");
   if (cover.kind === "video") {
     return (
       <video
@@ -151,7 +151,7 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-stretch justify-center sm:items-center sm:p-5"
+      className="gallery-overlay fixed inset-0 z-50 flex"
       role="presentation"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -168,13 +168,13 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 12, opacity: 0 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex h-dvh w-full flex-col overflow-hidden bg-paper sm:h-[min(92dvh,52rem)] sm:max-w-5xl sm:rounded-3xl"
+        className="gallery-dialog relative z-10"
       >
         <CmykBar />
-        <header className="flex shrink-0 items-start justify-between gap-3 px-4 pt-4 pb-3 sm:px-6">
+        <header className="gallery-pad flex shrink-0 items-start justify-between gap-3 pt-4 pb-3">
           <div className="min-w-0">
             <p className="text-xs tracking-widest text-magenta uppercase">{service.kicker}</p>
-            <h2 id={titleId} className="mt-1 font-display text-3xl leading-none text-ink sm:text-4xl">
+            <h2 id={titleId} className="gallery-title mt-1 font-display text-ink">
               {active ? active.itemName : service.title}
             </h2>
             <p className="mt-2 text-sm text-ink-soft">
@@ -195,7 +195,7 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
           </button>
         </header>
 
-        <div className="shrink-0 px-4 pb-3 sm:px-6" role="tablist" aria-label="Subcategorii">
+        <div className="gallery-pad shrink-0 pb-3" role="tablist" aria-label="Subcategorii">
           <div className="flex gap-2 overflow-x-auto pb-1">
             <FilterChip selected={filter == null} onClick={() => { setFilter(null); setViewer(null); }}>
               Toate
@@ -215,8 +215,8 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
         <div
           className={
             active
-              ? "flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-4 sm:px-6 sm:pb-6"
-              : "min-h-0 flex-1 overflow-y-auto px-4 pb-6 sm:px-6"
+              ? "gallery-pad flex min-h-0 flex-1 flex-col overflow-hidden pb-4"
+              : "gallery-pad min-h-0 flex-1 overflow-y-auto pb-6"
           }
         >
           <AnimatePresence mode="wait">
@@ -235,7 +235,7 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
-                className="grid grid-cols-2 gap-3 sm:grid-cols-3"
+                className="gallery-grid"
               >
                 {tiles.map((tile, index) => (
                   <li key={tile.key}>
@@ -336,7 +336,7 @@ function Viewer({
         </div>
       </div>
       <div
-        className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-ink"
+        className="gallery-stage"
         onPointerDown={(event) => {
           if (tile.kind === "video") return;
           startX.current = event.clientX;
@@ -365,8 +365,8 @@ function MediaFrame({
   framed?: boolean;
 }) {
   const frameClass = framed
-    ? "absolute inset-0 h-full w-full object-contain"
-    : ["absolute inset-0 h-full w-full object-cover", className].filter(Boolean).join(" ");
+    ? "gallery-media is-fit"
+    : ["gallery-media", className].filter(Boolean).join(" ");
 
   if (tile.kind === "video") {
     return (
