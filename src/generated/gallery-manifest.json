@@ -47,10 +47,10 @@
   ],
   "cadouri-personalizate/mape-plusate": [
     {
-      "src": "/galerie/cadouri-personalizate/mape-plusate/_mostra.jpg",
-      "file": "_mostra.jpg",
-      "kind": "image",
-      "placeholder": true
+      "src": "/galerie/cadouri-personalizate/mape-plusate/Video-55802.mp4",
+      "file": "Video-55802.mp4",
+      "kind": "video",
+      "placeholder": false
     }
   ],
   "cadouri-personalizate/pietre-de-ardezie": [
@@ -79,6 +79,18 @@
   ],
   "gravura-laser/gravura-pe-lemn": [
     {
+      "src": "/galerie/gravura-laser/gravura-pe-lemn/72978426_2208581022580178_1105987884407586816_n.jpg",
+      "file": "72978426_2208581022580178_1105987884407586816_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/gravura-laser/gravura-pe-lemn/73115166_2208581005913513_2754421479645904896_n.jpg",
+      "file": "73115166_2208581005913513_2754421479645904896_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
       "src": "/galerie/gravura-laser/gravura-pe-lemn/_mostra.jpg",
       "file": "_mostra.jpg",
       "kind": "image",
@@ -95,10 +107,10 @@
   ],
   "gravura-laser/placute-si-ecusoane": [
     {
-      "src": "/galerie/gravura-laser/placute-si-ecusoane/_mostra.jpg",
-      "file": "_mostra.jpg",
+      "src": "/galerie/gravura-laser/placute-si-ecusoane/75251039_2208580065913607_6297498280251097088_n.jpg",
+      "file": "75251039_2208580065913607_6297498280251097088_n.jpg",
       "kind": "image",
-      "placeholder": true
+      "placeholder": false
     }
   ],
   "gravura-laser/plexiglas-auriu-gravat": [
@@ -111,10 +123,76 @@
   ],
   "print-mari-dimensiuni/autocolante": [
     {
-      "src": "/galerie/print-mari-dimensiuni/autocolante/_mostra.jpg",
-      "file": "_mostra.jpg",
+      "src": "/galerie/print-mari-dimensiuni/autocolante/894139003_1590897922840544_1939266944083224100_n.jpg",
+      "file": "894139003_1590897922840544_1939266944083224100_n.jpg",
       "kind": "image",
-      "placeholder": true
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/898245888_1590889292841407_1305557119967691366_n.jpg",
+      "file": "898245888_1590889292841407_1305557119967691366_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/899572630_1590897916173878_8368834811336491595_n.jpg",
+      "file": "899572630_1590897916173878_8368834811336491595_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/900301034_1590897496173920_9168221541585918248_n.jpg",
+      "file": "900301034_1590897496173920_9168221541585918248_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/900352862_1590889336174736_2025038442647594512_n%20(1).jpg",
+      "file": "900352862_1590889336174736_2025038442647594512_n (1).jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/900352862_1590889336174736_2025038442647594512_n.jpg",
+      "file": "900352862_1590889336174736_2025038442647594512_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/900661829_1590889332841403_8160840971474971624_n.jpg",
+      "file": "900661829_1590889332841403_8160840971474971624_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/900854781_1590897936173876_8563814149932083893_n.jpg",
+      "file": "900854781_1590897936173876_8563814149932083893_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/901195377_1590897899507213_2170244761521710726_n.jpg",
+      "file": "901195377_1590897899507213_2170244761521710726_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/901207756_1590897512840585_6237780240793156441_n.jpg",
+      "file": "901207756_1590897512840585_6237780240793156441_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/901880524_1590889296174740_6769253239385670855_n.jpg",
+      "file": "901880524_1590889296174740_6769253239385670855_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/autocolante/902004428_1590897479507255_4699467385068397840_n.jpg",
+      "file": "902004428_1590897479507255_4699467385068397840_n.jpg",
+      "kind": "image",
+      "placeholder": false
     }
   ],
   "print-mari-dimensiuni/banner-backlit": [
@@ -135,16 +213,16 @@
   ],
   "print-mari-dimensiuni/banner-frontlit": [
     {
-      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/_mostra.jpg",
-      "file": "_mostra.jpg",
+      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/74897648_2225009544270659_542263947814764544_n.jpg",
+      "file": "74897648_2225009544270659_542263947814764544_n.jpg",
       "kind": "image",
-      "placeholder": true
+      "placeholder": false
     },
     {
-      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/_mostra.mp4",
-      "file": "_mostra.mp4",
-      "kind": "video",
-      "placeholder": true
+      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/76686370_2225009550937325_1223507453870604288_n.jpg",
+      "file": "76686370_2225009550937325_1223507453870604288_n.jpg",
+      "kind": "image",
+      "placeholder": false
     }
   ],
   "print-mari-dimensiuni/mesh": [
@@ -173,17 +251,41 @@
   ],
   "produse-promotionale/notebook-uri-si-agende": [
     {
-      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/coperta.jpg",
-      "file": "coperta.jpg",
-      "kind": "image",
+      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/AQOubXvLugILbiRHeCn757D-LwealhF-4xxeNK9n6iV8lQXvc3lwsQHMHUpfOTA_Zu9g2ySYWN_mwO68IjfQ3CHE10uiXpCyCbTUArpSnlaxyg.mp4",
+      "file": "AQOubXvLugILbiRHeCn757D-LwealhF-4xxeNK9n6iV8lQXvc3lwsQHMHUpfOTA_Zu9g2ySYWN_mwO68IjfQ3CHE10uiXpCyCbTUArpSnlaxyg.mp4",
+      "kind": "video",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/Video-43553.mp4",
+      "file": "Video-43553.mp4",
+      "kind": "video",
       "placeholder": false
     }
   ],
   "produse-promotionale/pixuri": [
     {
-      "src": "/galerie/produse-promotionale/pixuri/coperta.jpg",
-      "file": "coperta.jpg",
+      "src": "/galerie/produse-promotionale/pixuri/897706792_1590983236165346_2321809529172082397_n.jpg",
+      "file": "897706792_1590983236165346_2321809529172082397_n.jpg",
       "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/pixuri/899469755_1590983289498674_60375375373220531_n.jpg",
+      "file": "899469755_1590983289498674_60375375373220531_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/pixuri/899658704_1590983322832004_65092386617320888_n.jpg",
+      "file": "899658704_1590983322832004_65092386617320888_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/pixuri/Video-58049.mp4",
+      "file": "Video-58049.mp4",
+      "kind": "video",
       "placeholder": false
     }
   ],
@@ -197,17 +299,35 @@
   ],
   "sisteme-de-afisare/casete-si-lightbox": [
     {
-      "src": "/galerie/sisteme-de-afisare/casete-si-lightbox/coperta.jpg",
-      "file": "coperta.jpg",
-      "kind": "image",
+      "src": "/galerie/sisteme-de-afisare/casete-si-lightbox/Video-42076.mp4",
+      "file": "Video-42076.mp4",
+      "kind": "video",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/sisteme-de-afisare/casete-si-lightbox/Video-49824.mp4",
+      "file": "Video-49824.mp4",
+      "kind": "video",
       "placeholder": false
     }
   ],
   "sisteme-de-afisare/litere-din-polistiren": [
     {
-      "src": "/galerie/sisteme-de-afisare/litere-din-polistiren/coperta.jpg",
-      "file": "coperta.jpg",
+      "src": "/galerie/sisteme-de-afisare/litere-din-polistiren/75231845_2225012224270391_5465915920809459712_n.jpg",
+      "file": "75231845_2225012224270391_5465915920809459712_n.jpg",
       "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/sisteme-de-afisare/litere-din-polistiren/76268027_2225012327603714_4180898943212716032_n.jpg",
+      "file": "76268027_2225012327603714_4180898943212716032_n.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/sisteme-de-afisare/litere-din-polistiren/Video-39745.mp4",
+      "file": "Video-39745.mp4",
+      "kind": "video",
       "placeholder": false
     }
   ],

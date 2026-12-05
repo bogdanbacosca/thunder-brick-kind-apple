@@ -61,6 +61,7 @@ export function ItemCover({
   className?: string;
 }) {
   const cover = coverFor(serviceSlug, itemSlug, fallback);
+  const fitted = ["absolute inset-0 h-full w-full object-cover", className].filter(Boolean).join(" ");
   if (cover.kind === "video") {
     return (
       <video
@@ -69,11 +70,11 @@ export function ItemCover({
         playsInline
         preload="metadata"
         aria-label={alt}
-        className={className}
+        className={fitted}
       />
     );
   }
-  return <img src={cover.src} alt={alt} className={className} />;
+  return <img src={cover.src} alt={alt} className={fitted} />;
 }
 
 export function GalleryHost() {
@@ -211,7 +212,13 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 sm:px-6">
+        <div
+          className={
+            active
+              ? "flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-4 sm:px-6 sm:pb-6"
+              : "min-h-0 flex-1 overflow-y-auto px-4 pb-6 sm:px-6"
+          }
+        >
           <AnimatePresence mode="wait">
             {active ? (
               <Viewer
@@ -313,7 +320,7 @@ function Viewer({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.2 }}
-      className="flex h-full min-h-0 flex-col"
+      className="flex h-full min-h-0 flex-1 flex-col"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <button type="button" onClick={onBack} className="tap text-sm font-medium text-magenta">
@@ -329,7 +336,7 @@ function Viewer({
         </div>
       </div>
       <div
-        className="grid min-h-0 flex-1 place-items-center overflow-hidden rounded-2xl bg-ink"
+        className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-ink"
         onPointerDown={(event) => {
           if (tile.kind === "video") return;
           startX.current = event.clientX;
@@ -357,6 +364,10 @@ function MediaFrame({
   className?: string;
   framed?: boolean;
 }) {
+  const frameClass = framed
+    ? "absolute inset-0 h-full w-full object-contain"
+    : ["absolute inset-0 h-full w-full object-cover", className].filter(Boolean).join(" ");
+
   if (tile.kind === "video") {
     return (
       <video
@@ -367,7 +378,7 @@ function MediaFrame({
         muted={!framed}
         playsInline
         preload="metadata"
-        className={framed ? "max-h-full max-w-full" : className}
+        className={frameClass}
       />
     );
   }
@@ -375,7 +386,8 @@ function MediaFrame({
     <img
       src={tile.src}
       alt={framed ? tile.itemName : ""}
-      className={framed ? "max-h-full max-w-full object-contain" : className}
+      draggable={false}
+      className={frameClass}
     />
   );
 }
