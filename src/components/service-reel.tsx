@@ -137,16 +137,14 @@ export function ServiceReel() {
       <section
         ref={sectionRef}
         aria-label="Servicii"
-        className="relative hidden bg-paper lg:block"
+        className="relative hidden bg-paper pt-8 lg:block lg:pt-12"
         style={reduce ? undefined : { height: `calc(100dvh + ${steps * 52}vh)` }}
       >
         <div
-          className={reduce ? "" : "reel-stage sticky top-0 h-dvh overflow-hidden"}
+          className={reduce ? "" : "sticky overflow-hidden"}
+          style={reduce ? undefined : { top: offset, height: `calc(100dvh - ${offset}px)` }}
         >
-          <div
-            className={`bg-paper ${reduce ? "" : "flex h-full min-h-0 flex-col"}`}
-            style={reduce ? undefined : { paddingTop: offset }}
-          >
+          <div className={`bg-paper ${reduce ? "" : "flex h-full min-h-0 flex-col"}`}>
             <div className="flex shrink-0 items-end justify-between gap-4 px-5 pt-4 pb-3">
               <div className="min-w-0">
                 <p className="text-xs tracking-widest text-magenta uppercase">
@@ -170,16 +168,16 @@ export function ServiceReel() {
               className={
                 reduce
                   ? "reel-viewport reel-scroll overflow-x-auto"
-                  : "reel-viewport flex min-h-0 flex-1 items-stretch overflow-hidden pb-5"
+                  : "reel-viewport flex min-h-0 flex-1 items-start overflow-hidden"
               }
             >
               <motion.ul
                 ref={trackRef}
                 style={reduce ? undefined : { x }}
-                className={`reel-track flex w-max items-stretch gap-4 ${reduce ? "snap-x snap-mandatory" : "h-full"}`}
+                className={`reel-track flex w-max items-stretch gap-4 ${reduce ? "snap-x snap-mandatory" : ""}`}
               >
                 {services.map((item) => (
-                  <li key={item.slug} className={`reel-card flex shrink-0 ${reduce ? "is-static snap-start" : "h-full min-h-0"}`}>
+                  <li key={item.slug} className={`reel-card shrink-0 ${reduce ? "is-static snap-start" : ""}`}>
                     <ServiceFace item={item} />
                   </li>
                 ))}

@@ -116,24 +116,6 @@
   padding: 0.6rem 0.85rem 0.45rem;
 }
 
-.reel-stage .reel-face {
-  height: 100%;
-}
-
-.reel-stage .reel-photo {
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.reel-stage .reel-photo img {
-  position: absolute;
-  inset: 0.25rem;
-  width: auto;
-  height: auto;
-  margin: 0;
-  aspect-ratio: auto;
-}
-
 .reel-scroll {
   scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
   scrollbar-width: none;
