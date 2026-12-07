@@ -121,6 +121,14 @@
       "placeholder": true
     }
   ],
+  "gravura-laser/stampile": [
+    {
+      "src": "/galerie/gravura-laser/stampile/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
   "print-mari-dimensiuni/autocolante": [
     {
       "src": "/galerie/print-mari-dimensiuni/autocolante/894139003_1590897922840544_1939266944083224100_n.jpg",
@@ -291,10 +299,10 @@
   ],
   "produse-promotionale/sapca": [
     {
-      "src": "/galerie/produse-promotionale/sapca/_mostra.jpg",
-      "file": "_mostra.jpg",
-      "kind": "image",
-      "placeholder": true
+      "src": "/galerie/produse-promotionale/sapca/AQO6hP3QAkoF7nKeJqCSh03_6EyxOyi_bubo3YGFbnLWrueTZ2_T4vXyDCAVwDJo_iIwnaDPE9xWDrgMHoLoTF17EBNAbTEp7-Pqx5eqMEFPfg.mp4",
+      "file": "AQO6hP3QAkoF7nKeJqCSh03_6EyxOyi_bubo3YGFbnLWrueTZ2_T4vXyDCAVwDJo_iIwnaDPE9xWDrgMHoLoTF17EBNAbTEp7-Pqx5eqMEFPfg.mp4",
+      "kind": "video",
+      "placeholder": false
     }
   ],
   "produse-promotionale/tricouri-veste-geci": [

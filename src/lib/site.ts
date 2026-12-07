@@ -281,6 +281,11 @@ export const services: Service[] = [
         name: "Plexiglas auriu gravat",
         body: "Plăcuțe premium pentru birouri, premii, semnalistică și personalizare, cu aspect elegant de metal auriu.",
       },
+      {
+        slug: "stampile",
+        name: "Ștampile",
+        body: "Ștampile personalizate realizate prin gravură laser. Pentru birouri, firme sau evenimente.",
+      },
     ],
   },
 ];

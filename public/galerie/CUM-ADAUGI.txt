@@ -57,3 +57,4 @@ Dosare:
   public/galerie/gravura-laser/obiecte-promo/
   public/galerie/gravura-laser/placute-si-ecusoane/
   public/galerie/gravura-laser/plexiglas-auriu-gravat/
+  public/galerie/gravura-laser/stampile/
