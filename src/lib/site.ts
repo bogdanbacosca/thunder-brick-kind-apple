@@ -158,6 +158,11 @@ export const services: Service[] = [
         name: "Tricouri, veste, geci",
         body: "Pentru echipe, evenimente și uniforme lejere. Personalizare pe textil.",
       },
+      {
+        slug: "sapca",
+        name: "Șapcă",
+        body: "Șapcă personalizată cu broderie sau print. Ideală pentru evenimente, echipe și promoții.",
+      },
     ],
   },
   {
