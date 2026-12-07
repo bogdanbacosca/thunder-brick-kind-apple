@@ -289,6 +289,14 @@
       "placeholder": false
     }
   ],
+  "produse-promotionale/sapca": [
+    {
+      "src": "/galerie/produse-promotionale/sapca/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
   "produse-promotionale/tricouri-veste-geci": [
     {
       "src": "/galerie/produse-promotionale/tricouri-veste-geci/coperta.jpg",
