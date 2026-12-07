@@ -40,6 +40,7 @@ Dosare:
   public/galerie/produse-promotionale/brelocuri/
   public/galerie/produse-promotionale/tricouri-veste-geci/
   public/galerie/produse-promotionale/sapca/
+  public/galerie/produse-promotionale/stickere/
   public/galerie/cadouri-personalizate/cani/
   public/galerie/cadouri-personalizate/magneti/
   public/galerie/cadouri-personalizate/pietre-de-ardezie/

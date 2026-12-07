@@ -305,6 +305,14 @@
       "placeholder": false
     }
   ],
+  "produse-promotionale/stickere": [
+    {
+      "src": "/galerie/produse-promotionale/stickere/_mostra.jpg",
+      "file": "_mostra.jpg",
+      "kind": "image",
+      "placeholder": true
+    }
+  ],
   "produse-promotionale/tricouri-veste-geci": [
     {
       "src": "/galerie/produse-promotionale/tricouri-veste-geci/coperta.jpg",

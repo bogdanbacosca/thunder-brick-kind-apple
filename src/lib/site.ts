@@ -163,6 +163,11 @@ export const services: Service[] = [
         name: "Șapcă",
         body: "Șapcă personalizată cu broderie sau print. Ideală pentru evenimente, echipe și promoții.",
       },
+      {
+        slug: "stickere",
+        name: "Stickere",
+        body: "Stickere personalizate cu logo, mesaj sau design. Ușor de aplicat pe laptop, geam, cutii sau alte suprafețe.",
+      },
     ],
   },
   {
