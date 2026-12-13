@@ -236,7 +236,6 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
                 onPrev={() => setViewer((index) => ((index ?? 0) - 1 + tiles.length) % tiles.length)}
                 onNext={() => setViewer((index) => ((index ?? 0) + 1) % tiles.length)}
                 onBack={() => setViewer(null)}
-                onClose={close}
               />
             ) : (
               <motion.ul
@@ -319,7 +318,6 @@ function Viewer({
   onPrev,
   onNext,
   onBack,
-  onClose,
 }: {
   tile: Tile;
   index: number;
@@ -327,7 +325,6 @@ function Viewer({
   onPrev: () => void;
   onNext: () => void;
   onBack: () => void;
-  onClose: () => void;
 }) {
   const startX = useRef<number | null>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -379,7 +376,7 @@ function Viewer({
             · {index + 1} / {total}
           </span>
         </p>
-        <button ref={closeBtn} type="button" onClick={onClose} className={roundBtn} aria-label="Închide">
+        <button ref={closeBtn} type="button" onClick={onBack} className={roundBtn} aria-label="Înapoi la grilă">
           <X className="size-5" />
         </button>
       </div>
