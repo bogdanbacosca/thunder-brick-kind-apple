@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Images, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Images, Play, X } from "lucide-react";
 import { CmykBar } from "@/components/shell";
 import {
   assetsOf,
@@ -151,82 +151,92 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-stretch justify-center sm:items-center sm:p-5"
+      className={
+        active
+          ? "fixed inset-0 z-50 bg-black"
+          : "fixed inset-0 z-50 flex items-stretch justify-center sm:items-center sm:p-5"
+      }
       role="presentation"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <button type="button" tabIndex={-1} className="absolute inset-0 bg-ink/75" aria-label="Închide galeria" onClick={close} />
+      {active ? null : (
+        <button type="button" tabIndex={-1} className="absolute inset-0 bg-ink/75" aria-label="Închide galeria" onClick={close} />
+      )}
       <motion.div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
+        aria-labelledby={active ? undefined : titleId}
+        aria-label={active ? `${active.itemName}, previzualizare pe tot ecranul` : undefined}
         initial={{ y: 16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 12, opacity: 0 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex h-dvh w-full flex-col overflow-hidden bg-paper sm:h-[min(92dvh,52rem)] sm:max-w-5xl sm:rounded-3xl"
+        className={
+          active
+            ? "relative z-10 flex h-dvh w-full flex-col bg-black"
+            : "relative z-10 flex h-dvh w-full flex-col overflow-hidden bg-paper sm:h-[min(92dvh,52rem)] sm:max-w-5xl sm:rounded-3xl"
+        }
       >
-        <CmykBar />
-        <header className="flex shrink-0 items-start justify-between gap-3 px-4 pt-4 pb-3 sm:px-6">
-          <div className="min-w-0">
-            <p className="text-xs tracking-widest text-magenta uppercase">{service.kicker}</p>
-            <h2 id={titleId} className="mt-1 font-display text-3xl leading-none text-ink sm:text-4xl">
-              {active ? active.itemName : service.title}
-            </h2>
-            <p className="mt-2 text-sm text-ink-soft">
-              {active
-                ? `${(viewer ?? 0) + 1} / ${tiles.length}`
-                : `${tiles.length} ${tiles.length === 1 ? "lucrare" : "lucrări"}`}
-              {samplesOnly ? " · selecție de prezentare" : ""}
-            </p>
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={close}
-            className="tap grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink"
-            aria-label="Închide"
-          >
-            <X className="size-5" />
-          </button>
-        </header>
-
-        <div className="shrink-0 px-4 pb-3 sm:px-6" role="tablist" aria-label="Subcategorii">
-          <div className="flex gap-2 overflow-x-auto pb-1">
-            <FilterChip selected={filter == null} onClick={() => { setFilter(null); setViewer(null); }}>
-              Toate
-            </FilterChip>
-            {service.items.map((item) => (
-              <FilterChip
-                key={item.slug}
-                selected={filter === item.slug}
-                onClick={() => { setFilter(item.slug); setViewer(null); }}
+        {active ? null : (
+          <>
+            <CmykBar />
+            <header className="flex shrink-0 items-start justify-between gap-3 px-4 pt-4 pb-3 sm:px-6">
+              <div className="min-w-0">
+                <p className="text-xs tracking-widest text-magenta uppercase">{service.kicker}</p>
+                <h2 id={titleId} className="mt-1 font-display text-3xl leading-none text-ink sm:text-4xl">
+                  {service.title}
+                </h2>
+                <p className="mt-2 text-sm text-ink-soft">
+                  {`${tiles.length} ${tiles.length === 1 ? "lucrare" : "lucrări"}`}
+                  {samplesOnly ? " · selecție de prezentare" : ""}
+                </p>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={close}
+                className="tap grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink"
+                aria-label="Închide"
               >
-                {item.name}
-              </FilterChip>
-            ))}
-          </div>
-        </div>
+                <X className="size-5" />
+              </button>
+            </header>
 
-        <div
-          className={
-            active
-              ? "flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-4 sm:px-6 sm:pb-6"
-              : "min-h-0 flex-1 overflow-y-auto px-4 pb-6 sm:px-6"
-          }
-        >
+            <div className="shrink-0 px-4 pb-3 sm:px-6" role="tablist" aria-label="Subcategorii">
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                <FilterChip selected={filter == null} onClick={() => { setFilter(null); setViewer(null); }}>
+                  Toate
+                </FilterChip>
+                {service.items.map((item) => (
+                  <FilterChip
+                    key={item.slug}
+                    selected={filter === item.slug}
+                    onClick={() => { setFilter(item.slug); setViewer(null); }}
+                  >
+                    {item.name}
+                  </FilterChip>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+        <div className={active ? "absolute inset-0" : "min-h-0 flex-1 overflow-y-auto px-4 pb-6 sm:px-6"}>
           <AnimatePresence mode="wait">
             {active ? (
               <Viewer
                 key={active.key}
                 tile={active}
+                index={viewer ?? 0}
+                total={tiles.length}
                 onPrev={() => setViewer((index) => ((index ?? 0) - 1 + tiles.length) % tiles.length)}
                 onNext={() => setViewer((index) => ((index ?? 0) + 1) % tiles.length)}
                 onBack={() => setViewer(null)}
+                onClose={close}
               />
             ) : (
               <motion.ul
@@ -304,39 +314,41 @@ function FilterChip({
 
 function Viewer({
   tile,
+  index,
+  total,
   onPrev,
   onNext,
   onBack,
+  onClose,
 }: {
   tile: Tile;
+  index: number;
+  total: number;
   onPrev: () => void;
   onNext: () => void;
   onBack: () => void;
+  onClose: () => void;
 }) {
   const startX = useRef<number | null>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeBtn.current?.focus();
+  }, [tile.src]);
+
+  const roundBtn =
+    "tap pointer-events-auto grid size-12 shrink-0 place-items-center rounded-full bg-black/55 text-white ring-1 ring-white/25 backdrop-blur-md";
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.2 }}
-      className="flex h-full min-h-0 flex-1 flex-col"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
+      className="absolute inset-0 bg-black"
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <button type="button" onClick={onBack} className="tap text-sm font-medium text-magenta">
-          Înapoi la grilă
-        </button>
-        <div className="flex gap-2">
-          <button type="button" onClick={onPrev} className="tap rounded-full border border-line bg-surface px-3 py-2 text-sm text-ink">
-            Înapoi
-          </button>
-          <button type="button" onClick={onNext} className="tap rounded-full bg-ink px-3 py-2 text-sm text-paper">
-            Înainte
-          </button>
-        </div>
-      </div>
       <div
-        className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-ink"
+        className="absolute inset-0"
         onPointerDown={(event) => {
           if (tile.kind === "video") return;
           startX.current = event.clientX;
@@ -351,6 +363,47 @@ function Viewer({
       >
         <MediaFrame tile={tile} framed />
       </div>
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center gap-3 bg-gradient-to-b from-black/75 to-transparent px-3 pt-3 pb-14 sm:px-5 sm:pt-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="pointer-events-auto tap rounded-full bg-black/55 px-4 py-2.5 text-sm font-medium text-white ring-1 ring-white/25 backdrop-blur-md"
+        >
+          Înapoi la grilă
+        </button>
+        <p className="min-w-0 flex-1 truncate text-center text-sm text-white">
+          <span className="font-medium">{tile.itemName}</span>
+          <span className="text-white/70">
+            {" "}
+            · {index + 1} / {total}
+          </span>
+        </p>
+        <button ref={closeBtn} type="button" onClick={onClose} className={roundBtn} aria-label="Închide">
+          <X className="size-5" />
+        </button>
+      </div>
+
+      {total > 1 ? (
+        <>
+          <button
+            type="button"
+            onClick={onPrev}
+            aria-label="Lucrarea anterioară"
+            className={`${roundBtn} absolute top-1/2 left-3 z-10 -translate-y-1/2 sm:left-5`}
+          >
+            <ChevronLeft className="size-7" />
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-label="Lucrarea următoare"
+            className={`${roundBtn} absolute top-1/2 right-3 z-10 -translate-y-1/2 sm:right-5`}
+          >
+            <ChevronRight className="size-7" />
+          </button>
+        </>
+      ) : null}
     </motion.div>
   );
 }
@@ -375,9 +428,9 @@ function MediaFrame({
         src={tile.src}
         controls={framed}
         autoPlay={framed}
-        muted={!framed}
+        muted
         playsInline
-        preload="metadata"
+        preload={framed ? "auto" : "metadata"}
         className={frameClass}
       />
     );
