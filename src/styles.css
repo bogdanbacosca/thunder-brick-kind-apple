@@ -70,20 +70,6 @@
   scale: 0.96;
 }
 
-.reel-track {
-  padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
-}
-
-.reel-card {
-  width: min(22.5rem, calc(100vw - 3.25rem));
-}
-
-@media (min-width: 1280px) {
-  .reel-card {
-    width: min(28rem, calc(100vw - 4rem));
-  }
-}
-
 .reel-face {
   display: flex;
   height: auto;
@@ -116,13 +102,11 @@
   padding: 0.6rem 0.85rem 0.45rem;
 }
 
-.reel-scroll {
-  scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
-  scrollbar-width: none;
-}
-
-.reel-scroll::-webkit-scrollbar {
-  display: none;
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
