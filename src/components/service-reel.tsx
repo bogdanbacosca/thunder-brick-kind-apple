@@ -1,16 +1,20 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Images } from "lucide-react";
 import { services, toneClass, type Service } from "@/lib/site";
 import { Rise } from "@/components/rise";
+import { TextReveal } from "@/components/text-reveal";
 import { ItemCover } from "@/components/work-gallery";
 import { openWork } from "@/lib/gallery";
 
-const steps = Math.max(1, services.length - 1);
-
 function ServiceFace({ item }: { item: Service }) {
+  const reduce = useReducedMotion();
+
   return (
-    <article className="reel-face w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface">
+    <motion.article
+      className="reel-face group h-full w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface"
+      whileHover={reduce ? undefined : { y: -8 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+    >
       <button
         type="button"
         onClick={() => openWork(item.slug)}
@@ -56,127 +60,35 @@ function ServiceFace({ item }: { item: Service }) {
           ))}
         </ul>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 export function ServiceReel() {
-  const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [distance, setDistance] = useState(0);
-  const [offset, setOffset] = useState(108);
-  const [active, setActive] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
-
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const next = Math.min(services.length - 1, Math.round(value * steps));
-    setActive((current) => (current === next ? current : next));
-  });
-
-  useLayoutEffect(() => {
-    const header = document.querySelector("header");
-    if (!header) return;
-    const apply = () => setOffset(Math.round(header.getBoundingClientRect().height));
-    apply();
-    const observer = new ResizeObserver(apply);
-    observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
-
-  useLayoutEffect(() => {
-    if (reduce) return;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!viewport || !track) return;
-    const measure = () => {
-      setDistance(Math.max(0, track.scrollWidth - viewport.clientWidth));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(viewport);
-    observer.observe(track);
-    return () => observer.disconnect();
-  }, [reduce]);
-
   return (
-    <>
-      <section aria-label="Servicii" className="overflow-x-clip bg-paper px-5 pt-10 pb-16 lg:hidden">
-        <div className="mx-auto max-w-2xl">
-          <div className="mb-6">
+    <section aria-label="Servicii" className="bg-paper px-5 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 max-w-xl">
+          <Rise>
             <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
-            <h2 className="mt-1 font-display text-3xl leading-none text-ink">Ce iese din atelier</h2>
-          </div>
-          <ul className="grid grid-cols-1 gap-6">
-            {services.map((item, index) => (
-              <li key={item.slug}>
-                <Rise delay={index * 0.05}>
-                  <ServiceFace item={item} />
-                </Rise>
-              </li>
-            ))}
-          </ul>
+          </Rise>
+          <TextReveal
+            tag="h2"
+            className="mt-2 font-display text-4xl leading-none text-balance text-ink sm:text-5xl"
+          >
+            Ce iese din atelier
+          </TextReveal>
         </div>
-      </section>
-
-      <section
-        ref={sectionRef}
-        aria-label="Servicii"
-        className="relative hidden bg-paper pt-8 lg:block lg:pt-12"
-        style={reduce ? undefined : { height: `calc(100dvh + ${steps * 52}vh)` }}
-      >
-        <div
-          className={reduce ? "" : "sticky overflow-hidden"}
-          style={reduce ? undefined : { top: offset, height: `calc(100dvh - ${offset}px)` }}
-        >
-          <div className={`bg-paper ${reduce ? "" : "flex h-full min-h-0 flex-col"}`}>
-            <div className="flex shrink-0 items-end justify-between gap-4 px-5 pt-4 pb-3">
-              <div className="min-w-0">
-                <p className="text-xs tracking-widest text-magenta uppercase">
-                  Servicii
-                  <span className="text-muted">
-                    {" "}
-                    · {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-                  </span>
-                </p>
-                <h2 className="mt-1 font-display text-2xl leading-none text-balance text-ink sm:text-3xl">
-                  Ce iese din atelier
-                </h2>
-                <p className="sr-only" aria-live="polite">
-                  {services[active]?.title}
-                </p>
-              </div>
-            </div>
-
-            <div
-              ref={viewportRef}
-              className={
-                reduce
-                  ? "reel-viewport reel-scroll overflow-x-auto"
-                  : "reel-viewport flex min-h-0 flex-1 items-start overflow-hidden"
-              }
-            >
-              <motion.ul
-                ref={trackRef}
-                style={reduce ? undefined : { x }}
-                className={`reel-track flex w-max items-stretch gap-4 ${reduce ? "snap-x snap-mandatory" : ""}`}
-              >
-                {services.map((item) => (
-                  <li key={item.slug} className={`reel-card shrink-0 ${reduce ? "is-static snap-start" : ""}`}>
-                    <ServiceFace item={item} />
-                  </li>
-                ))}
-              </motion.ul>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {services.map((item, index) => (
+            <li key={item.slug}>
+              <Rise delay={index * 0.07}>
+                <ServiceFace item={item} />
+              </Rise>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
