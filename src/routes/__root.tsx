@@ -13,6 +13,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { ChromaShift } from "@/components/chroma-shift";
 import { GalleryHost } from "@/components/work-gallery";
 import { Footer, Header } from "@/components/shell";
+import { CustomCursor } from "@/components/custom-cursor";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -66,6 +67,7 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <MotionConfig reducedMotion="user">
+      <CustomCursor />
       <ChromaShift />
       <div className="relative z-10">
         <Header />
