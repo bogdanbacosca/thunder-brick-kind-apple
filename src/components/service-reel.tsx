@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Images } from "lucide-react";
 import { services, toneClass, type Service } from "@/lib/site";
-import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
 import { ItemCover } from "@/components/work-gallery";
 import { openWork } from "@/lib/gallery";
@@ -68,10 +67,8 @@ export function ServiceReel() {
   return (
     <section aria-label="Servicii" className="bg-paper px-5 py-16 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-xl">
-          <Rise>
-            <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
-          </Rise>
+        <div className="mb-10 max-w-xl" data-aos="fade-up">
+          <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
           <TextReveal
             tag="h2"
             className="mt-2 font-display text-4xl leading-none text-balance text-ink sm:text-5xl"
@@ -81,10 +78,12 @@ export function ServiceReel() {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((item, index) => (
-            <li key={item.slug}>
-              <Rise delay={index * 0.06}>
-                <ServiceFace item={item} />
-              </Rise>
+            <li
+              key={item.slug}
+              data-aos="fade-up"
+              data-aos-delay={String((index % 3) * 100)}
+            >
+              <ServiceFace item={item} />
             </li>
           ))}
         </ul>

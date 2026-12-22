@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ServiceReel } from "@/components/service-reel";
 import { TextReveal } from "@/components/text-reveal";
-import { Rise } from "@/components/rise";
 import { shop, steps } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -125,10 +124,8 @@ function Home() {
         <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface">
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10 lg:col-span-7">
-              <div>
-                <Rise>
-                  <p className="text-xs tracking-widest text-magenta uppercase">În patru pași</p>
-                </Rise>
+              <div data-aos="fade-up">
+                <p className="text-xs tracking-widest text-magenta uppercase">În patru pași</p>
                 <TextReveal
                   tag="h2"
                   className="mt-3 max-w-lg font-display text-4xl leading-none text-ink sm:text-5xl"
@@ -138,53 +135,38 @@ function Home() {
               </div>
               <ol className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
                 {steps.map((step, index) => (
-                  <li key={step.n}>
-                    <Rise delay={index * 0.1}>
-                      <motion.div
-                        initial={reduce ? false : { scale: 0.96 }}
-                        whileInView={reduce ? undefined : { scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ type: "spring", stiffness: 280, damping: 22, delay: index * 0.06 }}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`${stepMarks[index]} size-2.5 rounded-full`}
-                            aria-hidden="true"
-                          />
-                          <span className="font-display text-sm tracking-widest text-muted">
-                            {step.n}
-                          </span>
-                        </div>
-                        <h3 className="mt-2 font-display text-2xl leading-tight text-ink">
-                          {step.title}
-                        </h3>
-                        <p className="mt-2 text-sm text-ink-soft">{step.body}</p>
-                      </motion.div>
-                    </Rise>
+                  <li key={step.n} data-aos="fade-up" data-aos-delay={String(index * 100)}>
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`${stepMarks[index]} size-2.5 rounded-full`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-display text-sm tracking-widest text-muted">
+                        {step.n}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-2xl leading-tight text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink-soft">{step.body}</p>
                   </li>
                 ))}
               </ol>
             </div>
-            <figure className="relative min-h-80 lg:col-span-5">
+            <figure className="relative min-h-80 lg:col-span-5" data-aos="zoom-in">
               <img
                 src="/media/colaborare.jpg"
                 alt="Batem palma pentru colaborare"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <motion.figcaption
-                initial={reduce ? false : { y: 20, opacity: 0, scale: 0.95 }}
-                whileInView={reduce ? undefined : { y: 0, opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: 0.65, ease }}
-                className="absolute top-4 left-4 max-w-56 rounded-2xl bg-yellow px-4 py-3 text-ink"
-              >
+              <figcaption className="absolute top-4 left-4 max-w-56 rounded-2xl bg-yellow px-4 py-3 text-ink">
                 <p className="text-xs tracking-widest uppercase">În magazin</p>
                 <p className="mt-1 font-display text-2xl leading-tight">Hai să colaborăm.</p>
-              </motion.figcaption>
+              </figcaption>
             </figure>
           </div>
           <div className="grid gap-6 border-t border-line bg-paper px-6 py-6 sm:px-8 lg:grid-cols-12 lg:items-end">
-            <Rise className="lg:col-span-5">
+            <div className="lg:col-span-5" data-aos="fade-up">
               <p className="text-xs tracking-widest text-muted uppercase">Atelierul</p>
               <p className="mt-2 font-display text-2xl text-ink">{shop.street}</p>
               <p className="mt-1 max-w-sm text-sm text-ink-soft">
@@ -196,18 +178,16 @@ function Home() {
               >
                 Deschide harta
               </a>
-            </Rise>
-            <Rise delay={0.1} className="lg:col-span-3">
-              <ul className="grid content-start gap-1 text-sm text-ink-soft">
-                {shop.hours.map((row) => (
-                  <li key={row.days} className="flex justify-between gap-4">
-                    <span>{row.days}</span>
-                    <span>{row.time}</span>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-            <Rise delay={0.15} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            </div>
+            <ul className="grid content-start gap-1 text-sm text-ink-soft lg:col-span-3" data-aos="fade-up" data-aos-delay="100">
+              {shop.hours.map((row) => (
+                <li key={row.days} className="flex justify-between gap-4">
+                  <span>{row.days}</span>
+                  <span>{row.time}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end" data-aos="fade-up" data-aos-delay="200">
               <motion.a
                 href={`tel:${shop.phoneTel}`}
                 whileHover={reduce ? undefined : { scale: 1.05 }}
@@ -224,7 +204,7 @@ function Home() {
                   Scrie-ne
                 </Link>
               </motion.div>
-            </Rise>
+            </div>
           </div>
         </div>
       </section>

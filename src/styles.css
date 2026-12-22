@@ -102,6 +102,91 @@
   padding: 0.6rem 0.85rem 0.45rem;
 }
 
+/* AOS-style CSS scroll-driven reveals */
+@media (prefers-reduced-motion: no-preference) {
+  [data-aos] {
+    animation: aos-fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+
+  [data-aos="fade-up"] {
+    animation-name: aos-fade-up;
+  }
+
+  [data-aos="fade-in"] {
+    animation-name: aos-fade-in;
+  }
+
+  [data-aos="zoom-in"] {
+    animation-name: aos-zoom-in;
+  }
+
+  [data-aos="fade-right"] {
+    animation-name: aos-fade-right;
+  }
+
+  [data-aos="fade-left"] {
+    animation-name: aos-fade-left;
+  }
+
+  [data-aos-delay="100"] { animation-delay: 0.1s; }
+  [data-aos-delay="200"] { animation-delay: 0.2s; }
+  [data-aos-delay="300"] { animation-delay: 0.3s; }
+  [data-aos-delay="400"] { animation-delay: 0.4s; }
+}
+
+@keyframes aos-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes aos-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aos-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes aos-fade-right {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aos-fade-left {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   html.custom-cursor,
   html.custom-cursor * {
@@ -116,5 +201,12 @@
 
   .tap:active:not(:disabled) {
     scale: 1;
+  }
+
+  [data-aos] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
