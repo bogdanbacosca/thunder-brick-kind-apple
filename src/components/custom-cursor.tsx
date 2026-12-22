@@ -9,7 +9,7 @@ export function CustomCursor() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springConfig = { damping: 28, stiffness: 320, mass: 0.45 };
+  const springConfig = { damping: 22, stiffness: 380, mass: 0.35 };
   const lagX = useSpring(mouseX, springConfig);
   const lagY = useSpring(mouseY, springConfig);
 
@@ -50,19 +50,23 @@ export function CustomCursor() {
 
   return (
     <>
+      {/* Core dot — high contrast, always visible */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[9999] size-2 rounded-full bg-magenta mix-blend-difference"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] size-3.5 rounded-full bg-magenta shadow-[0_0_0_2px_rgba(255,255,255,0.9),0_0_12px_rgba(225,6,107,0.55)]"
         style={{ x: mouseX, y: mouseY, translateX: "-50%", translateY: "-50%" }}
+        animate={{ scale: hovering ? 0.7 : 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 25 }}
       />
+      {/* Lagging ring — thicker, brighter, scales on hover */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[9998] size-10 rounded-full border border-ink/30 bg-transparent"
+        className="pointer-events-none fixed top-0 left-0 z-[9998] size-12 rounded-full border-[2.5px] border-magenta/80 bg-magenta/10"
         style={{ x: lagX, y: lagY, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          scale: hovering ? 1.55 : 1,
-          borderColor: hovering ? "#e1066b" : "rgba(20,18,16,0.3)",
-          backgroundColor: hovering ? "rgba(225,6,107,0.08)" : "transparent",
+          scale: hovering ? 1.45 : 1,
+          borderColor: hovering ? "#e1066b" : "rgba(225, 6, 107, 0.75)",
+          backgroundColor: hovering ? "rgba(225, 6, 107, 0.18)" : "rgba(225, 6, 107, 0.08)",
         }}
-        transition={{ type: "spring", stiffness: 280, damping: 22 }}
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
       />
     </>
   );

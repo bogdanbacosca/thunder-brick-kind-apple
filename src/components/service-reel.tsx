@@ -1,15 +1,10 @@
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion } from "motion/react";
 import { Images } from "lucide-react";
 import { services, toneClass, type Service } from "@/lib/site";
+import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
 import { ItemCover } from "@/components/work-gallery";
 import { openWork } from "@/lib/gallery";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 function ServiceFace({ item }: { item: Service }) {
   const reduce = useReducedMotion();
@@ -17,8 +12,8 @@ function ServiceFace({ item }: { item: Service }) {
   return (
     <motion.article
       className="reel-face group h-full w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface"
-      whileHover={reduce ? undefined : { y: -8 }}
-      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+      whileHover={reduce ? undefined : { y: -10, scale: 1.015 }}
+      transition={{ type: "spring", stiffness: 340, damping: 24 }}
     >
       <button
         type="button"
@@ -70,41 +65,13 @@ function ServiceFace({ item }: { item: Service }) {
 }
 
 export function ServiceReel() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) return;
-
-      ScrollTrigger.batch(".service-card", {
-        onEnter: (elements) => {
-          gsap.fromTo(
-            elements,
-            { autoAlpha: 0, y: 48, filter: "blur(4px)" },
-            {
-              autoAlpha: 1,
-              y: 0,
-              filter: "blur(0px)",
-              duration: 0.75,
-              ease: "power3.out",
-              stagger: 0.08,
-              overwrite: true,
-            },
-          );
-        },
-        start: "top 85%",
-        once: true,
-      });
-    },
-    { scope: sectionRef },
-  );
-
   return (
-    <section ref={sectionRef} aria-label="Servicii" className="bg-paper px-5 py-16 lg:py-24">
+    <section aria-label="Servicii" className="bg-paper px-5 py-16 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 max-w-xl">
-          <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
+          <Rise>
+            <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
+          </Rise>
           <TextReveal
             tag="h2"
             className="mt-2 font-display text-4xl leading-none text-balance text-ink sm:text-5xl"
@@ -113,9 +80,11 @@ export function ServiceReel() {
           </TextReveal>
         </div>
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {services.map((item) => (
-            <li key={item.slug} className="service-card">
-              <ServiceFace item={item} />
+          {services.map((item, index) => (
+            <li key={item.slug}>
+              <Rise delay={index * 0.06}>
+                <ServiceFace item={item} />
+              </Rise>
             </li>
           ))}
         </ul>
