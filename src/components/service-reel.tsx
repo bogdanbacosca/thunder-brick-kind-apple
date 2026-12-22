@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Images } from "lucide-react";
 import { services, toneClass, type Service } from "@/lib/site";
+import { Rise } from "@/components/rise";
 import { TextReveal } from "@/components/text-reveal";
 import { ItemCover } from "@/components/work-gallery";
 import { openWork } from "@/lib/gallery";
@@ -11,8 +12,8 @@ function ServiceFace({ item }: { item: Service }) {
   return (
     <motion.article
       className="reel-face group h-full w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface"
-      whileHover={reduce ? undefined : { y: -10, scale: 1.015 }}
-      transition={{ type: "spring", stiffness: 340, damping: 24 }}
+      whileHover={reduce ? undefined : { y: -12, scale: 1.02 }}
+      transition={{ type: "spring", stiffness: 360, damping: 22 }}
     >
       <button
         type="button"
@@ -67,8 +68,10 @@ export function ServiceReel() {
   return (
     <section aria-label="Servicii" className="bg-paper px-5 py-16 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-xl" data-aos="fade-up">
-          <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
+        <div className="mb-10 max-w-xl">
+          <Rise y={18}>
+            <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
+          </Rise>
           <TextReveal
             tag="h2"
             className="mt-2 font-display text-4xl leading-none text-balance text-ink sm:text-5xl"
@@ -78,12 +81,10 @@ export function ServiceReel() {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((item, index) => (
-            <li
-              key={item.slug}
-              data-aos="fade-up"
-              data-aos-delay={String((index % 3) * 100)}
-            >
-              <ServiceFace item={item} />
+            <li key={item.slug}>
+              <Rise delay={index * 0.07} y={36} scale={0.94} rotate={index % 2 === 0 ? -0.8 : 0.8}>
+                <ServiceFace item={item} />
+              </Rise>
             </li>
           ))}
         </ul>
