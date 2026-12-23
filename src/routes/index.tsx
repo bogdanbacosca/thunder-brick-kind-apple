@@ -30,10 +30,10 @@ function Home() {
         <div className="mx-auto grid max-w-6xl items-end gap-6 px-4 pt-8 pb-12 sm:gap-8 sm:px-5 sm:pt-10 sm:pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
           <div className="lg:col-span-6">
             <motion.p
-              initial={reduce ? false : { y: "110%", filter: "blur(4px)" }}
-              animate={reduce ? undefined : { y: "0%", filter: "blur(0px)" }}
-              transition={{ duration: 0.55, ease }}
-              className="overflow-hidden text-xs tracking-widest uppercase"
+              initial={reduce ? false : { x: -24, opacity: 0 }}
+              animate={reduce ? undefined : { x: 0, opacity: 1 }}
+              transition={{ duration: 0.5, ease }}
+              className="text-xs tracking-widest uppercase"
             >
               Roman, Neamț
             </motion.p>
@@ -44,9 +44,9 @@ function Home() {
                     <motion.span
                       className={`inline-block ${word === "culoare" && reduce ? "text-magenta" : ""}`}
                       style={word === "culoare" && !reduce ? { color: accent } : undefined}
-                      initial={reduce ? false : { y: "115%", filter: "blur(4px)" }}
-                      animate={reduce ? undefined : { y: "0%", filter: "blur(0px)" }}
-                      transition={{ duration: 0.72, delay: 0.05 + index * 0.055, ease }}
+                      initial={reduce ? false : { y: "115%" }}
+                      animate={reduce ? undefined : { y: "0%" }}
+                      transition={{ duration: 0.7, delay: 0.06 + index * 0.05, ease }}
                     >
                       {word}
                     </motion.span>
@@ -56,21 +56,21 @@ function Home() {
               ))}
             </h1>
             <motion.p
-              initial={reduce ? false : { y: 18, filter: "blur(4px)", opacity: 0 }}
-              animate={reduce ? undefined : { y: 0, filter: "blur(0px)", opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.34, ease }}
+              initial={reduce ? false : { y: 16, opacity: 0 }}
+              animate={reduce ? undefined : { y: 0, opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.32, ease }}
               className="mt-4 max-w-md text-base sm:mt-6 sm:text-lg"
             >
               Copycenter, tipar digital și offset, print mare și obiecte personalizate. În Roman, pe
               Roman Mușat, lângă bibliotecă.
             </motion.p>
             <motion.div
-              initial={reduce ? false : { y: 18, filter: "blur(4px)", opacity: 0 }}
-              animate={reduce ? undefined : { y: 0, filter: "blur(0px)", opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.44, ease }}
+              initial={reduce ? false : { y: 16, opacity: 0 }}
+              animate={reduce ? undefined : { y: 0, opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.42, ease }}
               className="mt-6 flex flex-wrap gap-3 sm:mt-8"
             >
-              <motion.div whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
+              <motion.div whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
                 <Link
                   to="/contact"
                   className="tap inline-flex rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
@@ -78,7 +78,7 @@ function Home() {
                   Cere o ofertă
                 </Link>
               </motion.div>
-              <motion.div whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
+              <motion.div whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
                 <Link
                   to="/servicii"
                   className="tap inline-flex rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
@@ -89,9 +89,9 @@ function Home() {
             </motion.div>
           </div>
           <motion.figure
-            initial={reduce ? false : { y: 28, filter: "blur(6px)", opacity: 0 }}
-            animate={reduce ? undefined : { y: 0, filter: "blur(0px)", opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease }}
+            initial={reduce ? false : { x: 32, opacity: 0 }}
+            animate={reduce ? undefined : { x: 0, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.12, ease }}
             className="lg:col-span-6"
           >
             <div className="overflow-hidden rounded-2xl bg-magenta p-1.5 sm:rounded-3xl sm:p-2">
@@ -103,9 +103,9 @@ function Home() {
               />
             </div>
             <motion.figcaption
-              initial={reduce ? false : { y: 12, opacity: 0 }}
+              initial={reduce ? false : { y: 10, opacity: 0 }}
               animate={reduce ? undefined : { y: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.6, ease }}
+              transition={{ duration: 0.45, delay: 0.55, ease }}
               className="mt-2 flex items-center justify-between text-xs tracking-widest uppercase sm:mt-3"
             >
               <span className="truncate pr-2">Str. Roman Mușat nr. 21 Roman, jud. Neamț</span>
@@ -126,7 +126,7 @@ function Home() {
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-8 px-4 py-6 sm:gap-10 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:col-span-7">
               <div>
-                <Rise y={16}>
+                <Rise direction="left" y={16} delay={0.05}>
                   <p className="text-xs tracking-widest text-magenta uppercase">În patru pași</p>
                 </Rise>
                 <TextReveal
@@ -139,7 +139,12 @@ function Home() {
               <ol className="grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7">
                 {steps.map((step, index) => (
                   <li key={step.n}>
-                    <Rise delay={index * 0.09} y={32} scale={0.95}>
+                    <Rise
+                      delay={index * 0.08}
+                      direction={index % 2 === 0 ? "left" : "right"}
+                      x={36}
+                      y={0}
+                    >
                       <div className="flex items-center gap-3">
                         <span
                           className={`${stepMarks[index]} size-2.5 rounded-full`}
@@ -163,16 +168,16 @@ function Home() {
                 src="/media/colaborare.jpg"
                 alt="Batem palma pentru colaborare"
                 className="absolute inset-0 h-full w-full object-cover"
-                initial={reduce ? false : { scale: 1.08, filter: "blur(8px)", opacity: 0 }}
-                whileInView={reduce ? undefined : { scale: 1, filter: "blur(0px)", opacity: 1 }}
-                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                transition={{ duration: 0.9, ease }}
+                initial={reduce ? false : { scale: 1.06, opacity: 0 }}
+                whileInView={reduce ? undefined : { scale: 1, opacity: 1 }}
+                viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+                transition={{ duration: 0.8, ease }}
               />
               <motion.figcaption
-                initial={reduce ? false : { y: 24, opacity: 0, scale: 0.92 }}
+                initial={reduce ? false : { y: 20, opacity: 0, scale: 0.94 }}
                 whileInView={reduce ? undefined : { y: 0, opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: 0.65, delay: 0.25, ease }}
+                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                transition={{ duration: 0.6, delay: 0.2, ease }}
                 className="absolute top-3 left-3 max-w-48 rounded-2xl bg-yellow px-3 py-2 text-ink sm:top-4 sm:left-4 sm:max-w-56 sm:px-4 sm:py-3"
               >
                 <p className="text-xs tracking-widest uppercase">În magazin</p>
@@ -181,7 +186,7 @@ function Home() {
             </figure>
           </div>
           <div className="grid gap-5 border-t border-line bg-paper px-4 py-5 sm:gap-6 sm:px-6 sm:py-6 md:px-8 lg:grid-cols-12 lg:items-end">
-            <Rise className="lg:col-span-5" y={20}>
+            <Rise className="lg:col-span-5" direction="up" y={24}>
               <p className="text-xs tracking-widest text-muted uppercase">Atelierul</p>
               <p className="mt-2 font-display text-xl text-ink sm:text-2xl">{shop.street}</p>
               <p className="mt-1 max-w-sm text-sm text-ink-soft">
@@ -194,7 +199,7 @@ function Home() {
                 Deschide harta
               </a>
             </Rise>
-            <Rise delay={0.12} className="lg:col-span-3" y={20}>
+            <Rise delay={0.1} className="lg:col-span-3" direction="up" y={24}>
               <ul className="grid content-start gap-1 text-sm text-ink-soft">
                 {shop.hours.map((row) => (
                   <li key={row.days} className="flex justify-between gap-4">
@@ -204,16 +209,16 @@ function Home() {
                 ))}
               </ul>
             </Rise>
-            <Rise delay={0.22} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end" y={20}>
+            <Rise delay={0.18} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end" direction="up" y={24}>
               <motion.a
                 href={`tel:${shop.phoneTel}`}
-                whileHover={reduce ? undefined : { scale: 1.05 }}
+                whileHover={reduce ? undefined : { scale: 1.04 }}
                 whileTap={reduce ? undefined : { scale: 0.97 }}
                 className="tap inline-flex min-h-11 items-center rounded-full bg-yellow px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
               >
                 {shop.phoneDisplay}
               </motion.a>
-              <motion.div whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
+              <motion.div whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
                 <Link
                   to="/contact"
                   className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
