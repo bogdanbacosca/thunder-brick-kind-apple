@@ -22,20 +22,20 @@ function ServiceFace({ item }: { item: Service }) {
         aria-label={`Deschide galeria ${item.title}`}
       >
         <img src={item.image} alt={item.imageAlt} />
-        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-surface">
-          <Images className="size-3.5" />
+        <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-surface sm:right-3 sm:bottom-3 sm:gap-1.5 sm:px-3 sm:py-1.5">
+          <Images className="size-3 sm:size-3.5" />
           Galerie
         </span>
       </button>
       <div className="reel-copy min-w-0">
-        <p className={`${toneClass(item.slug)} w-fit rounded-full px-3 py-1 text-xs tracking-widest uppercase`}>
+        <p className={`${toneClass(item.slug)} w-fit rounded-full px-2.5 py-1 text-xs tracking-widest uppercase sm:px-3`}>
           {item.kicker}
         </p>
         <button type="button" onClick={() => openWork(item.slug)} className="mt-2 text-left">
-          <h3 className="font-display text-2xl leading-none text-balance text-ink">{item.title}</h3>
+          <h3 className="font-display text-xl leading-none text-balance text-ink sm:text-2xl">{item.title}</h3>
         </button>
         <p className="mt-1.5 text-sm leading-snug text-ink-soft">{item.summary}</p>
-        <ul className="mt-3 flex w-full min-w-0 gap-2 overflow-x-auto pb-1">
+        <ul className="mt-3 flex w-full min-w-0 gap-1.5 overflow-x-auto pb-1 sm:gap-2">
           {item.items.map((sub) => (
             <li key={sub.slug} className="shrink-0">
               <button
@@ -43,7 +43,7 @@ function ServiceFace({ item }: { item: Service }) {
                 title={sub.name}
                 aria-label={`Galeria ${sub.name}`}
                 onClick={() => openWork(item.slug, sub.slug)}
-                className="tap relative size-12 overflow-hidden rounded-xl border border-line bg-paper"
+                className="tap relative size-10 overflow-hidden rounded-xl border border-line bg-paper sm:size-12"
               >
                 <ItemCover
                   serviceSlug={item.slug}
@@ -52,8 +52,8 @@ function ServiceFace({ item }: { item: Service }) {
                   alt=""
                   className="size-full object-cover"
                 />
-                <span className="pointer-events-none absolute right-0.5 bottom-0.5 grid size-5 place-items-center rounded-full bg-ink/85 text-surface">
-                  <Images className="size-3" />
+                <span className="pointer-events-none absolute right-0.5 bottom-0.5 grid size-4 place-items-center rounded-full bg-ink/85 text-surface sm:size-5">
+                  <Images className="size-2.5 sm:size-3" />
                 </span>
               </button>
             </li>
@@ -66,20 +66,20 @@ function ServiceFace({ item }: { item: Service }) {
 
 export function ServiceReel() {
   return (
-    <section aria-label="Servicii" className="bg-paper px-5 py-16 lg:py-24">
+    <section aria-label="Servicii" className="bg-paper px-4 py-12 sm:px-5 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-xl">
+        <div className="mb-8 max-w-xl sm:mb-10">
           <Rise y={18}>
             <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
           </Rise>
           <TextReveal
             tag="h2"
-            className="mt-2 font-display text-4xl leading-none text-balance text-ink sm:text-5xl"
+            className="mt-2 font-display text-3xl leading-none text-balance text-ink sm:text-4xl md:text-5xl"
           >
             Ce iese din atelier
           </TextReveal>
         </div>
-        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {services.map((item, index) => (
             <li key={item.slug} className="min-w-0">
               <Rise delay={index * 0.07} y={36} scale={0.94} rotate={index % 2 === 0 ? -0.8 : 0.8}>
