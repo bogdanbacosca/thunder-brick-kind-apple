@@ -12,8 +12,8 @@ function ServiceFace({ item }: { item: Service }) {
   return (
     <motion.article
       className="reel-face group h-full w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface"
-      whileHover={reduce ? undefined : { y: -12, scale: 1.02 }}
-      transition={{ type: "spring", stiffness: 360, damping: 22 }}
+      whileHover={reduce ? undefined : { y: -8, scale: 1.015 }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
     >
       <button
         type="button"
@@ -64,12 +64,14 @@ function ServiceFace({ item }: { item: Service }) {
   );
 }
 
+const directions = ["left", "right", "up", "left", "right", "up"] as const;
+
 export function ServiceReel() {
   return (
     <section aria-label="Servicii" className="bg-paper px-4 py-12 sm:px-5 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 max-w-xl sm:mb-10">
-          <Rise y={18}>
+          <Rise direction="left" y={20} delay={0.05}>
             <p className="text-xs tracking-widest text-magenta uppercase">Servicii</p>
           </Rise>
           <TextReveal
@@ -80,13 +82,24 @@ export function ServiceReel() {
           </TextReveal>
         </div>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {services.map((item, index) => (
-            <li key={item.slug} className="min-w-0">
-              <Rise delay={index * 0.07} y={36} scale={0.94} rotate={index % 2 === 0 ? -0.8 : 0.8}>
-                <ServiceFace item={item} />
-              </Rise>
-            </li>
-          ))}
+          {services.map((item, index) => {
+            const dir = directions[index % directions.length];
+            const useSpring = index % 3 === 0;
+            return (
+              <li key={item.slug} className="min-w-0">
+                <Rise
+                  delay={index * 0.06}
+                  direction={dir}
+                  x={dir === "left" || dir === "right" ? 48 : 0}
+                  y={dir === "up" ? 40 : 0}
+                  scale={0.92}
+                  spring={useSpring}
+                >
+                  <ServiceFace item={item} />
+                </Rise>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
