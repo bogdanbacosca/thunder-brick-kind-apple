@@ -27,7 +27,7 @@ function Home() {
   return (
     <main>
       <motion.section className="text-ink" style={{ background: reduce ? "#ffd000" : heroBg }}>
-        <div className="mx-auto grid max-w-6xl items-end gap-8 px-5 pt-10 pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
+        <div className="mx-auto grid max-w-6xl items-end gap-6 px-4 pt-8 pb-12 sm:gap-8 sm:px-5 sm:pt-10 sm:pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
           <div className="lg:col-span-6">
             <motion.p
               initial={reduce ? false : { y: "110%", filter: "blur(4px)" }}
@@ -37,7 +37,7 @@ function Home() {
             >
               Roman, Neamț
             </motion.p>
-            <h1 className="mt-4 font-display text-5xl leading-[0.92] font-medium text-balance sm:text-7xl">
+            <h1 className="mt-3 font-display text-4xl leading-[0.92] font-medium text-balance sm:mt-4 sm:text-5xl md:text-6xl lg:text-7xl">
               {heroWords.map((word, index) => (
                 <span key={word}>
                   <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
@@ -59,7 +59,7 @@ function Home() {
               initial={reduce ? false : { y: 18, filter: "blur(4px)", opacity: 0 }}
               animate={reduce ? undefined : { y: 0, filter: "blur(0px)", opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.34, ease }}
-              className="mt-6 max-w-md text-lg"
+              className="mt-4 max-w-md text-base sm:mt-6 sm:text-lg"
             >
               Copycenter, tipar digital și offset, print mare și obiecte personalizate. În Roman, pe
               Roman Mușat, lângă bibliotecă.
@@ -68,12 +68,12 @@ function Home() {
               initial={reduce ? false : { y: 18, filter: "blur(4px)", opacity: 0 }}
               animate={reduce ? undefined : { y: 0, filter: "blur(0px)", opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.44, ease }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-6 flex flex-wrap gap-3 sm:mt-8"
             >
               <motion.div whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
                 <Link
                   to="/contact"
-                  className="tap inline-flex rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
+                  className="tap inline-flex rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
                 >
                   Cere o ofertă
                 </Link>
@@ -81,7 +81,7 @@ function Home() {
               <motion.div whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
                 <Link
                   to="/servicii"
-                  className="tap inline-flex rounded-full bg-cyan px-6 py-3 text-sm font-medium text-ink"
+                  className="tap inline-flex rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
                 >
                   Vezi serviciile
                 </Link>
@@ -94,25 +94,25 @@ function Home() {
             transition={{ duration: 0.8, delay: 0.15, ease }}
             className="lg:col-span-6"
           >
-            <div className="overflow-hidden rounded-3xl bg-magenta p-2">
+            <div className="overflow-hidden rounded-2xl bg-magenta p-1.5 sm:rounded-3xl sm:p-2">
               <motion.img
                 style={{ scale: reduce ? 1 : photoScale }}
                 src="/media/storefront.jpeg"
                 alt="Vitrina Color Print Roman — tipografie și copycenter pe Str. Roman Mușat"
-                className="aspect-[16/10] w-full rounded-2xl object-cover"
+                className="aspect-[16/10] w-full rounded-xl object-cover sm:rounded-2xl"
               />
             </div>
             <motion.figcaption
               initial={reduce ? false : { y: 12, opacity: 0 }}
               animate={reduce ? undefined : { y: 0, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.6, ease }}
-              className="mt-3 flex items-center justify-between text-xs tracking-widest uppercase"
+              className="mt-2 flex items-center justify-between text-xs tracking-widest uppercase sm:mt-3"
             >
-              <span>Str. Roman Mușat nr. 21 Roman, jud. Neamț</span>
-              <span className="flex gap-2">
-                <i className="size-3 rounded-full bg-cyan" />
-                <i className="size-3 rounded-full bg-magenta" />
-                <i className="size-3 rounded-full bg-ink" />
+              <span className="truncate pr-2">Str. Roman Mușat nr. 21 Roman, jud. Neamț</span>
+              <span className="flex shrink-0 gap-2">
+                <i className="size-2.5 rounded-full bg-cyan sm:size-3" />
+                <i className="size-2.5 rounded-full bg-magenta sm:size-3" />
+                <i className="size-2.5 rounded-full bg-ink sm:size-3" />
               </span>
             </motion.figcaption>
           </motion.figure>
@@ -121,22 +121,22 @@ function Home() {
 
       <ServiceReel />
 
-      <section className="px-5 pt-16 pb-24 lg:pt-24" aria-label="De la comandă până la ridicare">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface">
+      <section className="px-4 pt-12 pb-16 sm:px-5 sm:pt-16 sm:pb-20 lg:pt-24" aria-label="De la comandă până la ridicare">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-line bg-surface sm:rounded-3xl">
           <div className="grid lg:grid-cols-12">
-            <div className="flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10 lg:col-span-7">
+            <div className="flex flex-col justify-between gap-8 px-4 py-6 sm:gap-10 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:col-span-7">
               <div>
                 <Rise y={16}>
                   <p className="text-xs tracking-widest text-magenta uppercase">În patru pași</p>
                 </Rise>
                 <TextReveal
                   tag="h2"
-                  className="mt-3 max-w-lg font-display text-4xl leading-none text-ink sm:text-5xl"
+                  className="mt-2 max-w-lg font-display text-3xl leading-none text-ink sm:mt-3 sm:text-4xl md:text-5xl"
                 >
                   De la ce spui, până la ce ridici.
                 </TextReveal>
               </div>
-              <ol className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              <ol className="grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7">
                 {steps.map((step, index) => (
                   <li key={step.n}>
                     <Rise delay={index * 0.09} y={32} scale={0.95}>
@@ -149,7 +149,7 @@ function Home() {
                           {step.n}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-display text-2xl leading-tight text-ink">
+                      <h3 className="mt-2 font-display text-xl leading-tight text-ink sm:text-2xl">
                         {step.title}
                       </h3>
                       <p className="mt-2 text-sm text-ink-soft">{step.body}</p>
@@ -158,7 +158,7 @@ function Home() {
                 ))}
               </ol>
             </div>
-            <figure className="relative min-h-80 lg:col-span-5">
+            <figure className="relative min-h-64 sm:min-h-80 lg:col-span-5">
               <motion.img
                 src="/media/colaborare.jpg"
                 alt="Batem palma pentru colaborare"
@@ -173,17 +173,17 @@ function Home() {
                 whileInView={reduce ? undefined : { y: 0, opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 transition={{ duration: 0.65, delay: 0.25, ease }}
-                className="absolute top-4 left-4 max-w-56 rounded-2xl bg-yellow px-4 py-3 text-ink"
+                className="absolute top-3 left-3 max-w-48 rounded-2xl bg-yellow px-3 py-2 text-ink sm:top-4 sm:left-4 sm:max-w-56 sm:px-4 sm:py-3"
               >
                 <p className="text-xs tracking-widest uppercase">În magazin</p>
-                <p className="mt-1 font-display text-2xl leading-tight">Hai să colaborăm.</p>
+                <p className="mt-1 font-display text-xl leading-tight sm:text-2xl">Hai să colaborăm.</p>
               </motion.figcaption>
             </figure>
           </div>
-          <div className="grid gap-6 border-t border-line bg-paper px-6 py-6 sm:px-8 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-5 border-t border-line bg-paper px-4 py-5 sm:gap-6 sm:px-6 sm:py-6 md:px-8 lg:grid-cols-12 lg:items-end">
             <Rise className="lg:col-span-5" y={20}>
               <p className="text-xs tracking-widest text-muted uppercase">Atelierul</p>
-              <p className="mt-2 font-display text-2xl text-ink">{shop.street}</p>
+              <p className="mt-2 font-display text-xl text-ink sm:text-2xl">{shop.street}</p>
               <p className="mt-1 max-w-sm text-sm text-ink-soft">
                 {shop.city}. {shop.landmark}.
               </p>
@@ -209,14 +209,14 @@ function Home() {
                 href={`tel:${shop.phoneTel}`}
                 whileHover={reduce ? undefined : { scale: 1.05 }}
                 whileTap={reduce ? undefined : { scale: 0.97 }}
-                className="tap inline-flex min-h-11 items-center rounded-full bg-yellow px-6 py-3 text-sm font-medium text-ink"
+                className="tap inline-flex min-h-11 items-center rounded-full bg-yellow px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
               >
                 {shop.phoneDisplay}
               </motion.a>
               <motion.div whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
                 <Link
                   to="/contact"
-                  className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
+                  className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
                 >
                   Scrie-ne
                 </Link>
