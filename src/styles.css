@@ -89,7 +89,7 @@
   height: auto;
   aspect-ratio: 2 / 1;
   margin: 0.25rem;
-  max-width: none;
+  max-width: 100%;
   border-radius: 1rem;
   object-fit: cover;
 }
