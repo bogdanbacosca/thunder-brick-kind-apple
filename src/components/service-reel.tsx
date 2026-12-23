@@ -81,7 +81,7 @@ export function ServiceReel() {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((item, index) => (
-            <li key={item.slug}>
+            <li key={item.slug} className="min-w-0">
               <Rise delay={index * 0.07} y={36} scale={0.94} rotate={index % 2 === 0 ? -0.8 : 0.8}>
                 <ServiceFace item={item} />
               </Rise>
