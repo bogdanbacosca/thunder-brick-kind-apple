@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ServiceReel } from "@/components/service-reel";
+import { ServicesMarquee } from "@/components/services-marquee";
 import { TextReveal } from "@/components/text-reveal";
 import { Rise } from "@/components/rise";
 import { shop, steps } from "@/lib/site";
@@ -118,6 +119,8 @@ function Home() {
           </motion.figure>
         </div>
       </motion.section>
+
+      <ServicesMarquee />
 
       <ServiceReel />
 
