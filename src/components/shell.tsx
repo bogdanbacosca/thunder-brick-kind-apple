@@ -105,13 +105,13 @@ export function Header() {
               </Link>
             ),
           )}
-          <Link to="/contact" className="tap rounded-full bg-yellow px-5 py-2.5 text-sm font-medium text-ink">
+          <Link to="/contact" className="cta tap rounded-full bg-yellow px-5 py-2.5 text-sm font-medium text-ink">
             Cere o ofertă
           </Link>
         </nav>
         <button
           type="button"
-          className="tap inline-flex size-11 items-center justify-center rounded-full border border-line lg:hidden"
+          className="cta tap inline-flex size-11 items-center justify-center rounded-full border border-line lg:hidden"
           aria-expanded={open}
           aria-label={open ? "Închide meniul" : "Deschide meniul"}
           onClick={() => setOpen((value) => !value)}

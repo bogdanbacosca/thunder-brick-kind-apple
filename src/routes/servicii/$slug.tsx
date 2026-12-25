@@ -30,7 +30,7 @@ function MissingService() {
     <main className="mx-auto max-w-6xl px-5 py-20">
       <p className="text-xs tracking-widest text-cyan uppercase">404</p>
       <h1 className="mt-3 font-display text-5xl text-ink">Nu avem pagina asta în catalog.</h1>
-      <Link to="/servicii" className="tap mt-8 inline-flex rounded-full bg-ink px-5 py-3 text-sm text-paper">
+      <Link to="/servicii" className="cta tap mt-8 inline-flex rounded-full bg-ink px-5 py-3 text-sm text-paper">
         Toate serviciile
       </Link>
     </main>
@@ -60,14 +60,14 @@ function ServicePage() {
             <Link
               to="/contact"
               search={{ serviciu: service.slug }}
-              className="tap inline-flex rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
+              className="cta tap inline-flex rounded-full bg-magenta px-6 py-3 text-sm font-medium text-surface"
             >
               Cere ofertă pentru asta
             </Link>
             <button
               type="button"
               onClick={() => openWork(service.slug)}
-              className="tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink"
+              className="cta tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink"
             >
               <Images className="size-4" />
               Galeria lucrărilor
@@ -125,7 +125,7 @@ function ServicePage() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setFinish(item.id)}
-                  className={`tap rounded-full px-4 py-2 text-sm ${selected ? "bg-ink text-paper" : "border border-line bg-surface text-ink"}`}
+                  className={`cta tap rounded-full px-4 py-2 text-sm ${selected ? "bg-ink text-paper" : "border border-line bg-surface text-ink"}`}
                 >
                   {item.name}
                 </button>

@@ -46,7 +46,7 @@ function WorksPage() {
               <button
                 type="button"
                 onClick={() => openWork(service.slug)}
-                className="tap inline-flex min-h-10 items-center gap-2 rounded-full bg-magenta px-3.5 py-2 text-sm font-medium text-surface sm:min-h-11 sm:px-4"
+                className="cta tap inline-flex min-h-10 items-center gap-2 rounded-full bg-magenta px-3.5 py-2 text-sm font-medium text-surface sm:min-h-11 sm:px-4"
               >
                 <Images className="size-4" />
                 Toată galeria

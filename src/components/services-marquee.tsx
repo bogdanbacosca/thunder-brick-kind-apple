@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 import { services } from "@/lib/site";
 
 const marqueeItems = services.flatMap((service) => [
@@ -13,39 +13,45 @@ const tones = [
   "bg-ink text-surface",
 ] as const;
 
+/** Only the pills that can be on screen at first paint get an entrance. */
+const ENTRANCE = 14;
+
 export function ServicesMarquee() {
-  const reduce = useReducedMotion();
-  // Duplicate for seamless infinite loop (animation translates -50%)
+  const rootRef = useRef<HTMLDivElement>(null);
   const loop = [...marqueeItems, ...marqueeItems];
-  const half = marqueeItems.length;
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const track = root?.querySelector<HTMLElement>(".services-marquee-track");
+    if (!root || !track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        track.style.animationPlayState = entry?.isIntersecting ? "running" : "paused";
+      },
+      { rootMargin: "120px 0px" },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
-      className="pointer-events-none select-none overflow-hidden bg-paper"
+      ref={rootRef}
+      className="services-marquee pointer-events-none select-none overflow-hidden bg-paper"
       aria-hidden="true"
     >
-      <div className="flex w-max animate-marquee py-3">
-        {loop.map((label, index) => {
-          // Stagger only the first copy so the loop stays seamless
-          const isFirstCopy = index < half;
-          const staggerIndex = isFirstCopy ? index : index - half;
-
-          return (
-            <motion.span
-              key={`${label}-${index}`}
-              className={`mx-2 inline-flex shrink-0 items-center rounded-full px-4 py-1.5 text-sm font-medium tracking-wide whitespace-nowrap ${tones[index % tones.length]}`}
-              initial={reduce ? false : { opacity: 0, y: 8, scale: 0.92 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
-              transition={{
-                duration: 0.45,
-                delay: isFirstCopy ? staggerIndex * 0.035 : 0.15 + staggerIndex * 0.02,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {label}
-            </motion.span>
-          );
-        })}
+      <div className="services-marquee-track flex w-max py-3">
+        {loop.map((label, index) => (
+          <span
+            key={`${label}-${index}`}
+            className={`pill mx-2 inline-flex shrink-0 items-center rounded-full px-4 py-1.5 text-sm font-medium tracking-wide whitespace-nowrap ${tones[index % tones.length]} ${index < ENTRANCE ? "pill-in" : ""}`}
+            style={index < ENTRANCE ? { animationDelay: `${index * 40}ms` } : undefined}
+          >
+            {label}
+          </span>
+        ))}
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ function Home() {
 
   return (
     <main>
-      <motion.section className="text-ink" style={{ background: reduce ? "#ffd000" : heroBg }}>
+      <motion.section className="overflow-x-clip text-ink" style={{ background: reduce ? "#ffd000" : heroBg }}>
         <div className="mx-auto grid max-w-6xl items-end gap-6 px-4 pt-8 pb-12 sm:gap-8 sm:px-5 sm:pt-10 sm:pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
           <div className="lg:col-span-6">
             <motion.p
@@ -71,22 +71,18 @@ function Home() {
               transition={{ duration: 0.55, delay: 0.42, ease }}
               className="mt-6 flex flex-wrap gap-3 sm:mt-8"
             >
-              <motion.div whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
-                <Link
-                  to="/contact"
-                  className="tap inline-flex rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
-                >
-                  Cere o ofertă
-                </Link>
-              </motion.div>
-              <motion.div whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
-                <Link
-                  to="/servicii"
-                  className="tap inline-flex rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
-                >
-                  Vezi serviciile
-                </Link>
-              </motion.div>
+              <Link
+                to="/contact"
+                className="cta tap inline-flex rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
+              >
+                Cere o ofertă
+              </Link>
+              <Link
+                to="/servicii"
+                className="cta tap inline-flex rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
+              >
+                Vezi serviciile
+              </Link>
             </motion.div>
           </div>
           <motion.figure
@@ -124,7 +120,7 @@ function Home() {
 
       <ServiceReel />
 
-      <section className="px-4 pt-12 pb-16 sm:px-5 sm:pt-16 sm:pb-20 lg:pt-24" aria-label="De la comandă până la ridicare">
+      <section className="overflow-x-clip px-4 pt-12 pb-16 sm:px-5 sm:pt-16 sm:pb-20 lg:pt-24" aria-label="De la comandă până la ridicare">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-line bg-surface sm:rounded-3xl">
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-8 px-4 py-6 sm:gap-10 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:col-span-7">
@@ -213,22 +209,18 @@ function Home() {
               </ul>
             </Rise>
             <Rise delay={0.18} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end" direction="up" y={24}>
-              <motion.a
+              <a
                 href={`tel:${shop.phoneTel}`}
-                whileHover={reduce ? undefined : { scale: 1.04 }}
-                whileTap={reduce ? undefined : { scale: 0.97 }}
-                className="tap inline-flex min-h-11 items-center rounded-full bg-yellow px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
+                className="cta tap inline-flex min-h-11 items-center rounded-full bg-yellow px-5 py-2.5 text-sm font-medium text-ink sm:px-6 sm:py-3"
               >
                 {shop.phoneDisplay}
-              </motion.a>
-              <motion.div whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.97 }}>
-                <Link
-                  to="/contact"
-                  className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
-                >
-                  Scrie-ne
-                </Link>
-              </motion.div>
+              </a>
+              <Link
+                to="/contact"
+                className="cta tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
+              >
+                Scrie-ne
+              </Link>
             </Rise>
           </div>
         </div>

@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 import { Images } from "lucide-react";
 import { services, toneClass, type Service } from "@/lib/site";
 import { Rise } from "@/components/rise";
@@ -7,14 +6,8 @@ import { ItemCover } from "@/components/work-gallery";
 import { openWork } from "@/lib/gallery";
 
 function ServiceFace({ item }: { item: Service }) {
-  const reduce = useReducedMotion();
-
   return (
-    <motion.article
-      className="reel-face group h-full w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface"
-      whileHover={reduce ? undefined : { y: -8, scale: 1.015 }}
-      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-    >
+    <article className="reel-face group h-full w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface">
       <button
         type="button"
         onClick={() => openWork(item.slug)}
@@ -60,7 +53,7 @@ function ServiceFace({ item }: { item: Service }) {
           ))}
         </ul>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -81,7 +74,7 @@ export function ServiceReel() {
             Ce iese din atelier
           </TextReveal>
         </div>
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 overflow-x-clip sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {services.map((item, index) => {
             const dir = directions[index % directions.length];
             const useSpring = index % 3 === 0;

@@ -110,7 +110,7 @@ export function QuoteForm({ initialService = "" }: { initialService?: string }) 
         />
       </label>
       {error ? <p className="text-sm text-magenta">{error}</p> : null}
-      <button type="submit" className="tap w-full rounded-full bg-magenta px-6 py-3 text-base font-medium text-surface sm:w-auto">
+      <button type="submit" className="cta tap w-full rounded-full bg-magenta px-6 py-3 text-base font-medium text-surface sm:w-auto">
         Deschide mesajul în email
       </button>
       <p className="text-sm text-muted">
@@ -130,7 +130,7 @@ export function QuoteForm({ initialService = "" }: { initialService?: string }) 
             <button
               type="button"
               onClick={copy}
-              className="tap mt-3 inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 text-sm"
+              className="cta tap mt-3 inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 text-sm"
             >
               {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
               {copied ? "Copiat" : "Copiază mesajul"}

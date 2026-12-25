@@ -71,6 +71,47 @@
   scale: 0.96;
 }
 
+.tap.cta:active:not(:disabled) {
+  scale: 1;
+}
+
+/* Letterpress hover — one transform + one shadow, no JS, no extra layers at rest. */
+.cta {
+  --cta-shadow: #141210;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 0 transparent;
+}
+
+.cta:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0);
+}
+
+.cta.bg-ink {
+  --cta-shadow: #ffd000;
+}
+
+.cta.bg-magenta {
+  --cta-shadow: #141210;
+}
+
+.cta.bg-yellow {
+  --cta-shadow: #e1066b;
+}
+
+.cta.bg-cyan {
+  --cta-shadow: #141210;
+}
+
+.cta.bg-surface {
+  --cta-shadow: #00b5d4;
+}
+
+.cta.bg-black\/55 {
+  --cta-shadow: #ffd000;
+}
+
 .reel-face {
   display: flex;
   height: auto;
@@ -118,22 +159,61 @@
 }
 
 @keyframes marquee {
-  0% {
-    transform: translateX(0);
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  100% {
-    transform: translateX(-50%);
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-marquee {
+@keyframes pill-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.services-marquee {
+  contain: paint;
+}
+
+.services-marquee-track {
   animation: marquee 60s linear infinite;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.pill-in {
+  animation: pill-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.custom-cursor,
   html.custom-cursor * {
     cursor: none !important;
+  }
+
+  .cta:hover {
+    transform: translate3d(-2px, -3px, 0);
+    box-shadow: 4px 4px 0 var(--cta-shadow);
+  }
+
+  .cta:active {
+    transform: translate3d(0, 1px, 0);
+    box-shadow: 0 0 0 transparent;
+    transition-duration: 0.12s;
+  }
+
+  .reel-face {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reel-face:hover {
+    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -146,7 +226,20 @@
     scale: 1;
   }
 
-  .animate-marquee {
+  .services-marquee-track,
+  .pill-in {
     animation: none;
+  }
+
+  .cta,
+  .reel-face {
+    transition: none;
+  }
+
+  .cta:hover,
+  .cta:active,
+  .reel-face:hover {
+    transform: none;
+    box-shadow: none;
   }
 }

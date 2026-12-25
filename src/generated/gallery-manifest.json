@@ -9,14 +9,8 @@
   ],
   "cadouri-personalizate/cani": [
     {
-      "src": "/galerie/cadouri-personalizate/cani/coperta.jpg",
-      "file": "coperta.jpg",
-      "kind": "image",
-      "placeholder": false
-    },
-    {
-      "src": "/galerie/cadouri-personalizate/cani/detaliu.jpg",
-      "file": "detaliu.jpg",
+      "src": "/galerie/cadouri-personalizate/cani/PXL_20231224_093023564.jpg",
+      "file": "PXL_20231224_093023564.jpg",
       "kind": "image",
       "placeholder": false
     }
@@ -111,6 +105,12 @@
       "file": "75251039_2208580065913607_6297498280251097088_n.jpg",
       "kind": "image",
       "placeholder": false
+    },
+    {
+      "src": "/galerie/gravura-laser/placute-si-ecusoane/PXL_20260121_133152896.jpg",
+      "file": "PXL_20260121_133152896.jpg",
+      "kind": "image",
+      "placeholder": false
     }
   ],
   "gravura-laser/plexiglas-auriu-gravat": [
@@ -123,10 +123,10 @@
   ],
   "gravura-laser/stampile": [
     {
-      "src": "/galerie/gravura-laser/stampile/_mostra.jpg",
-      "file": "_mostra.jpg",
+      "src": "/galerie/gravura-laser/stampile/PXL_20250709_072216592.jpg",
+      "file": "PXL_20250709_072216592.jpg",
       "kind": "image",
-      "placeholder": true
+      "placeholder": false
     }
   ],
   "print-mari-dimensiuni/autocolante": [
@@ -231,6 +231,12 @@
       "file": "76686370_2225009550937325_1223507453870604288_n.jpg",
       "kind": "image",
       "placeholder": false
+    },
+    {
+      "src": "/galerie/print-mari-dimensiuni/banner-frontlit/PXL_20240629_065849585.mp4",
+      "file": "PXL_20240629_065849585.mp4",
+      "kind": "video",
+      "placeholder": false
     }
   ],
   "print-mari-dimensiuni/mesh": [
@@ -265,9 +271,27 @@
       "placeholder": false
     },
     {
+      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/PXL_20261016_101811457.jpg",
+      "file": "PXL_20261016_101811457.jpg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
       "src": "/galerie/produse-promotionale/notebook-uri-si-agende/Video-43553.mp4",
       "file": "Video-43553.mp4",
       "kind": "video",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/WhatsApp%20Image%202026-12-07%20at%2018.17.06%20(1).jpeg",
+      "file": "WhatsApp Image 2026-12-07 at 18.17.06 (1).jpeg",
+      "kind": "image",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/notebook-uri-si-agende/WhatsApp%20Image%202026-12-07%20at%2018.17.06.jpeg",
+      "file": "WhatsApp Image 2026-12-07 at 18.17.06.jpeg",
+      "kind": "image",
       "placeholder": false
     }
   ],
@@ -307,10 +331,16 @@
   ],
   "produse-promotionale/stickere": [
     {
-      "src": "/galerie/produse-promotionale/stickere/_mostra.jpg",
-      "file": "_mostra.jpg",
-      "kind": "image",
-      "placeholder": true
+      "src": "/galerie/produse-promotionale/stickere/PXL_20240830_103212466.mp4",
+      "file": "PXL_20240830_103212466.mp4",
+      "kind": "video",
+      "placeholder": false
+    },
+    {
+      "src": "/galerie/produse-promotionale/stickere/PXL_20240830_125543328.mp4",
+      "file": "PXL_20240830_125543328.mp4",
+      "kind": "video",
+      "placeholder": false
     }
   ],
   "produse-promotionale/tricouri-veste-geci": [

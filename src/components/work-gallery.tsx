@@ -199,7 +199,7 @@ function GalleryDialog({ target }: { target: GalleryTarget }) {
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="tap grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink"
+                className="cta tap grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink"
                 aria-label="Închide"
               >
                 <X className="size-5" />
@@ -302,7 +302,7 @@ function FilterChip({
       role="tab"
       aria-selected={selected}
       onClick={onClick}
-      className={`tap shrink-0 rounded-full px-3 py-2 text-sm whitespace-nowrap ${
+      className={`cta tap shrink-0 rounded-full px-3 py-2 text-sm whitespace-nowrap ${
         selected ? "bg-ink text-paper" : "border border-line bg-surface text-ink"
       }`}
     >
@@ -365,7 +365,7 @@ function Viewer({
         <button
           type="button"
           onClick={onBack}
-          className="pointer-events-auto tap rounded-full bg-black/55 px-4 py-2.5 text-sm font-medium text-white ring-1 ring-white/25 backdrop-blur-md"
+          className="cta tap pointer-events-auto rounded-full bg-black/55 px-4 py-2.5 text-sm font-medium text-white ring-1 ring-white/25 backdrop-blur-md"
         >
           Înapoi la grilă
         </button>

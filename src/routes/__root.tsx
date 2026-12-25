@@ -94,7 +94,7 @@ function NotFound() {
     <main className="mx-auto max-w-6xl px-5 py-24 text-center">
       <p className="text-xs tracking-widest text-magenta uppercase">404</p>
       <h1 className="mt-3 font-display text-4xl">Pagina nu există</h1>
-      <Link to="/" className="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-sm text-paper">
+      <Link to="/" className="cta tap mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-sm text-paper">
         Înapoi acasă
       </Link>
     </main>

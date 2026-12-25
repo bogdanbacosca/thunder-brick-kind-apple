@@ -89,13 +89,13 @@ function About() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/contact"
-                  className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
+                  className="cta tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
                 >
                   Cere o ofertă
                 </Link>
                 <a
                   href={`tel:${shop.phoneTel}`}
-                  className="tap inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper sm:px-6 sm:py-3"
+                  className="cta tap inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper sm:px-6 sm:py-3"
                 >
                   <Phone className="size-4" aria-hidden />
                   {shop.phoneDisplay}
@@ -218,7 +218,7 @@ function About() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
+                className="cta tap inline-flex min-h-11 items-center rounded-full bg-magenta px-5 py-2.5 text-sm font-medium text-surface sm:px-6 sm:py-3"
               >
                 Vorbește cu atelierul
               </Link>
@@ -226,7 +226,7 @@ function About() {
                 href={shop.maps}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tap inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-5 py-2.5 text-sm sm:px-6 sm:py-3"
+                className="cta tap inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-5 py-2.5 text-sm sm:px-6 sm:py-3"
               >
                 Deschide harta
               </a>
